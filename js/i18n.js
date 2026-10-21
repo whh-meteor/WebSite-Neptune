@@ -19,7 +19,7 @@ const I18N = {
     "nav.ghTitle": "主站",
 
     /* ---- Hero ---- */
-    "hero.badge": "测试版本发布 · v1.3.7",
+    "hero.badge": "测试版本发布 · v1.3.8",
     "hero.title": "Neptune",
     "hero.titleSub": "海洋环境数据处理与模拟工具",
     "hero.desc": "一款基于 QGIS 的海洋数值模拟桌面工具，集成完整网格与岸线工作流、NetCDF/FVCOM、19 种气象模式和可确认的 DeepSeek AI 辅助操作。",
@@ -84,19 +84,20 @@ const I18N = {
 
     "mod4.num": "模块四",
     "mod4.title": "水深",
-    "mod4.desc": "独立水深处理入口已预留，1.3.7 尚未接入处理逻辑。",
+    "mod4.desc": "独立水深处理入口已预留，1.3.8 尚未接入处理逻辑。",
     "mod4.f1": "水深插值",
     "mod4.f2": "水深编辑",
 
     "mod5.num": "模块五",
-    "mod5.title": "NetCDF",
-    "mod5.desc": "FVCOM 等海洋模型结果数据的解析与多维可视化。",
+    "mod5.title": "模拟与 NetCDF",
+    "mod5.desc": "FVCOM 工程制作、模型运行与六类结果的多维可视化。",
     "mod5.f1": "网格解析",
     "mod5.f2": "水深可视化",
     "mod5.f3": "水动力流场",
     "mod5.f4": "污染物浓度",
     "mod5.f5": "粒子追踪",
     "mod5.f6": "悬浮沙浓度",
+    "mod5.f7": "模拟文件制作",
 
     "mod6.num": "模块六",
     "mod6.title": "气象",
@@ -138,7 +139,7 @@ const I18N = {
     "fvcom.title": "FVCOM 5.1.0 运行与前后处理",
     "fvcom.desc": "Neptune 集成网格前处理、Windows 便携运行与 NetCDF 结果可视化，为 FVCOM 5.1.0 提供连贯的建模辅助流程。",
     "fvcom.step1.title": "前处理 · 网格与地形",
-    "fvcom.step1.desc": "使用网格模块生成非结构化三角网格，执行近岸加密与质量检查。1.3.7 的独立水深插值入口仍为预留能力，模型水深场需在外部准备后导入。",
+    "fvcom.step1.desc": "使用网格模块生成并检查三角网格，或在“模拟文件制作”中圈选海域，结合岸线、DEM 与外部 TPXO 数据生成工程。独立水深编辑仍为预留能力。",
     "fvcom.step2.title": "前处理 · 气象强迫",
     "fvcom.step2.desc": "通过气象模块下载 NOAA、ECMWF 等 19 种气象模式的 GRIB2 数据，提取风场、气压、温度等强迫场，为 FVCOM 提供驱动输入。",
     "fvcom.step3.title": "模拟运行 · FVCOM 5.1.0",
@@ -182,7 +183,7 @@ const I18N = {
     /* ---- 下载 ---- */
     "download.eyebrow": "立即开始",
     "download.title": "下载 Neptune，开启海洋数据处理之旅",
-    "download.desc": "Windows 一键安装包，开箱即用。无需复杂环境配置，安装后即可使用全部功能。",
+    "download.desc": "Windows 一键安装包，集成海洋数据处理与模拟工作流。通过百度网盘获取，提取码已包含在链接中。",
     "download.version": "版本",
     "download.platform": "平台",
     "download.size": "安装包",
@@ -190,12 +191,16 @@ const I18N = {
     "download.cardPlatform": "Windows 10/11",
     "download.cardTitle": "Neptune 桌面版",
     "download.cardNote": "推荐 8GB 以上内存，独立显卡可获得更佳渲染效果",
-    "download.btnDownload": "下载安装包",
+    "download.btnDownload": "百度网盘下载",
     "download.btnSource": "查看源码",
-    "download.value.version": "v1.3.7",
+    "download.value.version": "v1.3.8",
     "download.value.platform": "Windows 64 位",
-    "download.value.size": " 247 MiB",
+    "download.value.size": "约 213 MiB",
     "download.value.license": "待定",
+    "download.codeLabel": "网盘提取码",
+    "download.copy": "复制提取码",
+    "download.copied": "已复制",
+    "download.copyFailed": "请手动复制：yq1c",
 
     /* ---- 页脚 ---- */
     "footer.desc": "Neptune 是一款海洋环境数据处理与模拟工具，致力于让海洋数值模拟的前后处理更加高效。",
@@ -209,14 +214,11 @@ const I18N = {
     "footer.link.dev": "开发指南",
     "footer.link.weather": "气象模式",
     "footer.link.tech": "技术架构",
-    "footer.link.github": "主站",
+    "footer.link.github": "GitHub",
     "footer.link.contact": "联系我们",
     "footer.copyright": "© 2026 Neptune. 保留所有权利。",
-    "footer.icp": "意见与建议 Email：<martleth@163.com>",
+    "footer.icp": "联系邮箱：martleth@163.com",
 
-    /* ---- PDF 预览 ---- */
-    "pdf.title": "Neptune 1.3.7 功能说明文档",
-    "pdf.loading": "文档加载中...",
   },
 
   "en": {
@@ -234,7 +236,7 @@ const I18N = {
     "nav.ghTitle": "Main Station",
 
     /* ---- Hero ---- */
-    "hero.badge": "Test release · v1.3.7",
+    "hero.badge": "Test release · v1.3.8",
     "hero.title": "Neptune",
     "hero.titleSub": "Marine Environment Data Processing & Simulation Tool",
     "hero.desc": "A QGIS-based desktop tool for ocean numerical modelling, combining complete mesh and coastline workflows, NetCDF/FVCOM, 19 weather models, and confirmation-gated DeepSeek assistance.",
@@ -299,19 +301,20 @@ const I18N = {
 
     "mod4.num": "Module 4",
     "mod4.title": "Bathymetry",
-    "mod4.desc": "Standalone bathymetry processing entry points are reserved; processing logic is not connected in v1.3.7.",
+    "mod4.desc": "Standalone bathymetry processing entry points are reserved; processing logic is not connected in v1.3.8.",
     "mod4.f1": "Depth Interpolation",
     "mod4.f2": "Depth Editing",
 
     "mod5.num": "Module 5",
-    "mod5.title": "NetCDF",
-    "mod5.desc": "Parsing and multi-dimensional visualization of ocean model results like FVCOM.",
+    "mod5.title": "Simulation & NetCDF",
+    "mod5.desc": "FVCOM project preparation, model execution and six types of result visualization.",
     "mod5.f1": "Mesh Parsing",
     "mod5.f2": "Depth Visualization",
     "mod5.f3": "Hydrodynamic Flow Field",
     "mod5.f4": "Pollutant Concentration",
     "mod5.f5": "Particle Tracking",
     "mod5.f6": "Suspended Sediment",
+    "mod5.f7": "Simulation File Preparation",
 
     "mod6.num": "Module 6",
     "mod6.title": "Weather",
@@ -353,7 +356,7 @@ const I18N = {
     "fvcom.title": "FVCOM 5.1.0 Runtime and Processing Support",
     "fvcom.desc": "Neptune combines mesh pre-processing, portable Windows execution, and NetCDF result visualization into a coherent FVCOM 5.1.0 workflow.",
     "fvcom.step1.title": "Pre-processing · Mesh & Topography",
-    "fvcom.step1.desc": "Use the mesh module to generate unstructured triangular grids with nearshore refinement and quality checks. The standalone bathymetry interpolation entry remains reserved in 1.3.7, so model depth fields must be prepared externally and then imported.",
+    "fvcom.step1.desc": "Generate and check triangular meshes, or select a marine region in Simulation File Preparation to build a project from coastline, DEM and external TPXO data. Standalone depth editing remains reserved.",
     "fvcom.step2.title": "Pre-processing · Meteorological Forcing",
     "fvcom.step2.desc": "Download GRIB2 data from 19 weather models (including NOAA and ECMWF sources) via the weather module, extracting wind, pressure, and temperature forcing fields to drive FVCOM.",
     "fvcom.step3.title": "Simulation · FVCOM 5.1.0",
@@ -397,7 +400,7 @@ const I18N = {
     /* ---- 下载 ---- */
     "download.eyebrow": "Get Started",
     "download.title": "Download Neptune — Start Your Marine Data Journey",
-    "download.desc": "One-click Windows installer, ready to use. No complex environment configuration required — all features available right after installation.",
+    "download.desc": "A Windows installer for marine data processing and simulation. Download via Baidu Netdisk; the access code is included in the link.",
     "download.version": "Version",
     "download.platform": "Platform",
     "download.size": "Installer",
@@ -405,12 +408,16 @@ const I18N = {
     "download.cardPlatform": "Windows 10/11",
     "download.cardTitle": "Neptune Desktop",
     "download.cardNote": "8GB+ RAM recommended; dedicated GPU provides better rendering performance",
-    "download.btnDownload": "Download Installer",
+    "download.btnDownload": "Download via Baidu",
     "download.btnSource": "View Source",
-    "download.value.version": "v1.3.7",
+    "download.value.version": "v1.3.8",
     "download.value.platform": "Windows 64-bit",
-    "download.value.size": "~247 MiB",
+    "download.value.size": "~213 MiB",
     "download.value.license": "TBD",
+    "download.codeLabel": "Access code",
+    "download.copy": "Copy code",
+    "download.copied": "Copied",
+    "download.copyFailed": "Please copy manually: yq1c",
 
     /* ---- 页脚 ---- */
     "footer.desc": "Neptune is a  marine environment data processing and simulation tool, dedicated to making pre- and post-processing of ocean numerical simulation more efficient.",
@@ -424,14 +431,11 @@ const I18N = {
     "footer.link.dev": "Dev Guide",
     "footer.link.weather": "Weather Models",
     "footer.link.tech": "Tech Stack",
-    "footer.link.github": "MainStation",
+    "footer.link.github": "GitHub",
     "footer.link.contact": "Contact",
     "footer.copyright": "© 2026 Neptune. All rights reserved.",
-    "footer.icp": "Built on QGIS",
+    "footer.icp": "Contact: martleth@163.com",
 
-    /* ---- PDF 预览 ---- */
-    "pdf.title": "Neptune 1.3.7 Feature Guide",
-    "pdf.loading": "Loading document...",
   }
 };
 

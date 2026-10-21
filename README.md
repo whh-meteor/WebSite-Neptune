@@ -1,118 +1,81 @@
 # Neptune 官方网站
 
-Neptune 1.3.7 的静态官方网站，使用 HTML5、CSS3 和原生 JavaScript 构建，无前端依赖和构建步骤。
+Neptune 1.3.8 的静态官方网站，以 HTML、CSS 和原生 JavaScript 构建，无前端依赖和构建步骤。
 
-## 当前产品信息
+## 发布信息
 
-- 产品版本：1.3.7
-- 平台：Windows 10/11 64 位
-- 安装包大小：258,843,873 字节（约 247 MiB）
-- 安装包 SHA-256：`12403D247182F1C39591F955A844DBCEEBC2D5B71C6650FD2DF3A7B75C727641`
-- 官网域名：<https://cupgis.cn>
-- 源码：<https://github.com/whh-meteor/QGIS_Tools>
-- 下载地址：`index.html` 中现有百度网盘 URL；发布前必须确认该链接已经指向 1.3.7
+- 平台：Windows 10/11 64 位。
+- 版本来源：`D:/LTGK-PROJECT/MyGithub/QGIS_Tools/neptune.iss` 的 `AppVersion`。
+- 安装包：`Neptune_Setup_1.3.8.exe`，223,340,842 字节（约 213 MiB）。
+- 本地发布安装包 SHA-256：`6D79C70ABEC155F7FFC8787D4CDC7A339148F0D002FAC99A98EA98C03A5296AA`。
+- 下载：[百度网盘](https://pan.baidu.com/s/15Cm2ebk39K2V8eCf6gk4Tg?pwd=yq1c)，提取码 `yq1c`；链接由发布者提供。部署前仍应在网盘中确认文件确为本版安装包。
+- 官网：[cupgis.cn](https://cupgis.cn/)。
+- 功能文档：[网页版使用指南](https://cupgis.cn/docs/)。
+- 桌面源码：[QGIS_Tools](https://github.com/whh-meteor/QGIS_Tools)。
 
-## 展示的产品能力
+## 产品事实
 
-- 7 个 Ribbon 业务模块：开始、网格、岸线、水深、模拟、气象、设置；
-- 右侧 DeepSeek AI 独立能力区，基于 LangChain，提供 16 项白名单工具；
-- 完整网格生成、中心/近岸加密、质检和 Mesh/GeoJSON 转换；
-- 岸线绘制、顶点编辑、选择、合并与等间距抽稀；
-- NetCDF 六类结果可视化与 FVCOM 5.1.0 运行；
-- 19 种气象模式下载与内嵌天气预报；
-- 6 套桌面主题。
+7 个 Ribbon 模块：开始、网格、岸线、水深、模拟、气象、设置。右侧 DeepSeek AI 是独立区域，基于 LangChain，16 项白名单工具中 2 项只读，14 项非只读操作逐项确认。
 
-网站必须明确：独立水深插值/编辑和桌面语言切换在 1.3.7 仍为预留入口。网页自身的中英文切换不等于桌面程序已经完成国际化。
+已绑定的能力包括网格生成、中心与近岸加密、质检、Mesh / GeoJSON 转换；岸线绘制、顶点编辑、选择、合并、等间距抽稀；六类 NetCDF 可视化、FVCOM 5.1.0 运行；19 种气象模式与嵌入式天气预报；6 套桌面主题。
 
-## 目录结构
+新增模拟文件制作，入口已绑定到 `OneClickDialog`：圈选海域，结合陆地岸线、DEM 与外部 TPXO 数据生成 FVCOM 工程。内置求解器可运行 FVCOM 5 工程，FVCOM 4 需要匹配的外部求解器。TPXO 不随安装包分发。默认粗分辨率 DEM、模板适用范围和结果坐标限制均在文档中说明。
+
+独立水深插值 / 编辑及桌面语言切换仍为预留入口；工程制作中的 DEM 水深处理和 NetCDF 水深显示不等于独立水深编辑。网页中英文切换已实现。许可证待定。
+
+文档内容基于原功能说明、桌面功能绑定与新增的模拟文件制作说明核对整理，覆盖安装、工作区、数据、网格、岸线、水深、模拟、工程制作、气象、AI、主题和常见问题。
+
+## 文件结构
 
 ```text
-WebSite-Neptune/
-├── index.html
-├── css/style.css
-├── js/
-│   ├── i18n.js
-│   └── main.js
-├── assets/
-│   ├── favicon.ico
-│   ├── logo.ico
-│   └── hero.jpg
-├── docs/
-│   ├── Neptune_功能说明文档.pdf
-│   └── Neptune_功能说明文档v1.3.7.pdf
-├── robots.txt
-├── sitemap.xml
-├── AGENTS.md
-└── README.md
+index.html               首页、默认中文、SEO 与 JSON-LD
+docs/index.html          网页功能文档、默认中文正文
+css/style.css            共享样式、文档布局与响应式断点
+js/i18n.js               首页 / 共享双语文案与 19 种气象模式
+js/docs-i18n.js          文档双语文案与动态交互提示
+js/main.js               共享语言、导航、滚动与提取码复制
+js/docs.js               文档搜索、目录定位、工作区交互与打印展开
+scripts/validate-site.js 发布前静态检查
+assets/                  Logo、图标与首页图片
+sitemap.xml              首页与文档页面的双语 URL
+robots.txt               爬虫配置
+AGENTS.md                仓库维护约定
 ```
 
-## 页面结构
-
-| 区块 | ID | 说明 |
-| --- | --- | --- |
-| 导航 | `#header` | Logo、锚点导航、中英文切换和主站入口 |
-| 主视觉 | `#hero` | 1.3.7 简介、统计信息、下载与文档入口 |
-| 核心优势 | `#features` | QGIS、海洋算法、NetCDF、气象 |
-| 能力域 | `#modules` | 7 个业务模块与 DeepSeek AI 助手 |
-| FVCOM | `#fvcom` | 5.1.0 前处理、运行和结果可视化流程 |
-| 气象 | `#weather` | 19 种模式的双语数据表 |
-| 技术栈 | `#tech` | QGIS/PyQt5、GDAL、NumPy/SciPy、NetCDF、Herbie |
-| 下载 | `#download` | 版本、平台、大小、许可和外部下载入口 |
-| PDF 预览 | `#pdfModal` | 站内使用说明书预览 |
+旧 PDF 仅作为历史资料保留在仓库，网站全部文档入口已切换到 `/docs/`，PDF 预览界面与相关脚本、样式已移除。
 
 ## 本地预览
-
-直接打开 `index.html` 可以查看大部分内容。为保证 PDF iframe 和资源路径行为与部署一致，推荐运行本地服务器：
 
 ```bash
 python -m http.server 8080
 ```
 
-然后访问 <http://localhost:8080>。
+访问 [首页](http://localhost:8080/) 或 [文档](http://localhost:8080/docs/)。复制提取码依赖安全上下文中的 Clipboard API；不支持时页面提示手动复制。
 
-## 国际化
+文档原生 HTML 正文、目录锚点和折叠说明在无 JavaScript 时仍可阅读。启用 JavaScript 后支持全文搜索、匹配高亮、搜索时展开折叠内容、目录跟随滚动、工作区示意交互、移动端目录、打印展开与双语切换。按 `/` 聚焦搜索，`Esc` 收起搜索结果或移动目录。
 
-`js/i18n.js` 包含 `zh-CN` 和 `en` 两套文案，以及网站气象模式表格。`js/main.js` 的 `applyLanguage()` 根据 `data-i18n`、`data-i18n-html` 和 `data-i18n-placeholder` 更新页面，并把语言偏好保存到 `localStorage`。
+## 如何修改功能文档
 
-新增或修改任何产品文案时，必须同时更新中英文 key。HTML 中的中文默认文案也要与 `zh-CN` 一致，避免 JavaScript 加载前短暂显示旧内容。
+1. 在 `docs/index.html` 修改章节和默认中文正文，保持章节 ID 稳定以便分享链接。
+2. 同步 `js/docs-i18n.js` 中同名 key 的 `zh-CN`、`en` 文案。共享词条位于 `js/i18n.js`。
+3. 新章节添加到 `#docsToc`；搜索会自动索引正文、操作步骤、表格说明与折叠内容。
+4. 修改样式只编辑 `css/style.css`，复用已有海洋色系变量。
+5. 更新日期、文档 JSON-LD、sitemap；涉及产品能力时先检查桌面代码绑定。
 
-## 版本更新清单
+`?lang=en` 与 `?lang=zh-CN` 可直接指定页面语言，选择会保存到 `localStorage` 并在首页和文档之间保留。存储不可用时页面仍正常显示。
 
-发布新版本时逐项检查：
+## 发布检查
 
-1. `index.html` 的 JSON-LD `softwareVersion`、描述、功能列表和下载 URL；
-2. `index.html` 的 Hero 默认文案、统计数字、能力状态、下载版本和大小；
-3. `js/i18n.js` 的中英文版本、能力和下载信息；
-4. `js/main.js` 的中英文 meta description；
-5. `docs/Neptune_功能说明文档.pdf` 与带版本文件名的归档 PDF；
-6. `sitemap.xml` 的 `lastmod`；
-7. README 的产品事实；
-8. 百度网盘链接确实指向新安装包；
-9. 搜索旧版本号、`Nuptune`、过期的“待实现”和虚构统计数据。
+```bash
+node --check js/main.js
+node --check js/docs.js
+node --check js/i18n.js
+node --check js/docs-i18n.js
+node scripts/validate-site.js
+```
 
-不要用简单的全局替换代替检查；版本号同时存在于默认 HTML、i18n、结构化数据和下载卡片中。
+检查覆盖两个页面的翻译 key、中英文词条集合、默认中文一致性、本地链接和锚点、JSON-LD、19 种模式、旧文档入口、过期版本及下载 URL。浏览器中另外检查桌面 / 手机布局、搜索、折叠、中英文、目录跳转、提取码复制与网盘分享实际文件。
 
-## 静态检查
+发布时同步首页版本、安装包大小与哈希、下载链接与提取码、默认 HTML、双语文案、文档、SEO / JSON-LD、sitemap 和本 README。整个目录可部署到现有静态托管服务；生产地址为 `https://cupgis.cn/`。
 
-项目没有构建步骤。提交前至少检查：
-
-- HTML 标签结构可解析；
-- `data-i18n` key 在中英文对象中都存在；
-- 本地 `href`、`src` 和 PDF 文件存在；
-- JSON-LD 是合法 JSON；
-- 气象模式行数与软件 `WEATHER_MODELS` 一致；
-- 页面中不存在旧版本或过度承诺；
-- 桌面、平板和手机断点下模块卡片正常排列。
-
-## 部署
-
-整个目录可部署到 Nginx/Apache、对象存储或静态托管服务。部署前确认 `canonical`、Open Graph、Twitter Card、`robots.txt` 和 `sitemap.xml` 均使用生产域名。
-
-## 许可证
-
-网站与 Neptune 软件的许可证当前待定，发布文案不得推断具体开源许可证。
-
-## 联系方式
-
-- 官网：<https://cupgis.cn>
-- 邮箱：martleth@163.com
+联系邮箱：[martleth@163.com](mailto:martleth@163.com)。

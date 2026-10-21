@@ -7,7 +7,11 @@
   "use strict";
 
   /* ---------- 当前语言状态 ---------- */
-  let currentLang = localStorage.getItem("neptune-lang") || "zh-CN";
+  function readSavedLanguage() {
+    try { return localStorage.getItem("neptune-lang"); } catch (_) { return null; }
+  }
+  const requestedLang = new URLSearchParams(window.location.search).get("lang");
+  let currentLang = requestedLang || readSavedLanguage() || "zh-CN";
   if (!I18N[currentLang]) currentLang = "zh-CN";
 
   /* ============================================================
@@ -47,6 +51,10 @@
         el.setAttribute("placeholder", text);
       }
     });
+    document.querySelectorAll("[data-i18n-title]").forEach(function (el) {
+      const text = dict[el.getAttribute("data-i18n-title")];
+      if (text) el.setAttribute("title", text);
+    });
 
     /* 更新语言切换按钮显示 */
     updateLangToggle(lang);
@@ -55,16 +63,20 @@
     renderWeatherTable(activeWeatherTab);
 
     /* 持久化 */
-    localStorage.setItem("neptune-lang", lang);
+    try { localStorage.setItem("neptune-lang", lang); } catch (_) { /* Private storage may be unavailable. */ }
 
     /* 更新 SEO meta description（动态切换语言时） */
     updateMetaLanguage(lang);
+    document.querySelectorAll(".copy-status").forEach(function (el) { el.textContent = ""; });
+    document.dispatchEvent(new CustomEvent("neptune:language", { detail: { lang: lang } }));
   }
 
   function updateLangToggle(lang) {
     const btnZh = document.getElementById("langZh");
     const btnEn = document.getElementById("langEn");
     if (btnZh && btnEn) {
+      btnZh.setAttribute("aria-pressed", String(lang === "zh-CN"));
+      btnEn.setAttribute("aria-pressed", String(lang === "en"));
       if (lang === "zh-CN") {
         btnZh.classList.add("lang-active");
         btnEn.classList.remove("lang-active");
@@ -76,9 +88,20 @@
   }
 
   function updateMetaLanguage(lang) {
+    if (document.body.dataset.page === "docs") {
+      const dict = I18N[lang];
+      document.title = dict["docs.meta.title"];
+      document.querySelectorAll('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]').forEach(function (el) {
+        el.setAttribute("content", dict["docs.meta.description"]);
+      });
+      document.querySelectorAll('meta[property="og:title"], meta[name="twitter:title"]').forEach(function (el) {
+        el.setAttribute("content", dict["docs.meta.title"]);
+      });
+      return;
+    }
     /* 根据语言更新 meta description / title 以辅助 SEO */
-    const descZh = "Neptune 1.3.7 是一款基于 QGIS 的海洋环境数据处理与模拟工具，提供完整网格与岸线工作流、NetCDF/FVCOM、19 种气象模式和 DeepSeek AI 助手。";
-    const descEn = "Neptune 1.3.7 is a QGIS-based marine data processing and simulation tool with mesh and coastline workflows, NetCDF/FVCOM, 19 weather models, and a DeepSeek AI assistant.";
+    const descZh = "Neptune 1.3.8 是一款基于 QGIS 的海洋环境数据处理与模拟工具，提供完整网格与岸线工作流、NetCDF/FVCOM、19 种气象模式和 DeepSeek AI 助手。";
+    const descEn = "Neptune 1.3.8 is a QGIS-based marine data processing and simulation tool with mesh and coastline workflows, NetCDF/FVCOM, 19 weather models, and a DeepSeek AI assistant.";
     const descEl = document.querySelector('meta[name="description"]');
     if (descEl) {
       descEl.setAttribute("content", lang === "zh-CN" ? descZh : descEn);
@@ -100,6 +123,7 @@
     menuBtn.addEventListener("click", function () {
       menuBtn.classList.toggle("active");
       navMenu.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(navMenu.classList.contains("open")));
     });
 
     /* 点击菜单项后关闭 */
@@ -107,7 +131,16 @@
       link.addEventListener("click", function () {
         menuBtn.classList.remove("active");
         navMenu.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
       });
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && navMenu.classList.contains("open")) {
+        navMenu.classList.remove("open");
+        menuBtn.classList.remove("active");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.focus();
+      }
     });
   }
 
@@ -258,10 +291,12 @@
       anchor.addEventListener("click", function (e) {
         const href = this.getAttribute("href");
         if (href === "#" || href.length < 2) return;
-        const target = document.querySelector(href);
+        const target = document.getElementById(decodeURIComponent(href.slice(1)));
         if (target) {
           e.preventDefault();
-          target.scrollIntoView({ behavior: "smooth", block: "start" });
+          history.pushState(null, "", href);
+          target.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+          if (target.hasAttribute("tabindex")) target.focus({ preventScroll: true });
         }
       });
     });
@@ -277,60 +312,17 @@
     if (btnEn) btnEn.addEventListener("click", function () { applyLanguage("en"); });
   }
 
-  /* ============================================================
-     九、PDF 文档在线预览模态框
-     ============================================================ */
-  function initPdfModal() {
-    const modal = document.getElementById("pdfModal");
-    const overlay = document.getElementById("pdfOverlay");
-    const closeBtn = document.getElementById("pdfClose");
-    const frame = document.getElementById("pdfFrame");
-    const openNew = document.getElementById("pdfOpenNew");
-    const loading = document.getElementById("pdfLoading");
-    if (!modal || !frame) return;
-
-    /* 打开模态框 */
-    function openPdf(pdfSrc) {
-      frame.src = pdfSrc;
-      if (openNew) openNew.setAttribute("href", pdfSrc);
-      if (loading) loading.classList.remove("hidden");
-      modal.classList.add("open");
-      modal.setAttribute("aria-hidden", "false");
-      document.body.classList.add("pdf-modal-open");
-    }
-
-    /* 关闭模态框 */
-    function closePdf() {
-      modal.classList.remove("open");
-      modal.setAttribute("aria-hidden", "true");
-      document.body.classList.remove("pdf-modal-open");
-      /* 延迟清空 src 释放资源 */
-      setTimeout(function () { frame.src = ""; }, 300);
-    }
-
-    /* 拦截所有 .doc-link 链接的点击 */
-    document.querySelectorAll(".doc-link").forEach(function (link) {
-      link.addEventListener("click", function (e) {
-        e.preventDefault();
-        const href = this.getAttribute("href");
-        if (href) openPdf(href);
+  function initCopyCode() {
+    document.querySelectorAll("[data-copy-code]").forEach(function (button) {
+      const status = button.parentElement.querySelector(".copy-status");
+      button.addEventListener("click", async function () {
+        try {
+          await navigator.clipboard.writeText(button.dataset.copyCode);
+          if (status) status.textContent = I18N[currentLang]["download.copied"];
+        } catch (_) {
+          if (status) status.textContent = I18N[currentLang]["download.copyFailed"];
+        }
       });
-    });
-
-    /* 关闭事件 */
-    if (closeBtn) closeBtn.addEventListener("click", closePdf);
-    if (overlay) overlay.addEventListener("click", closePdf);
-
-    /* ESC 键关闭 */
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && modal.classList.contains("open")) {
-        closePdf();
-      }
-    });
-
-    /* iframe 加载完成后隐藏 loading */
-    frame.addEventListener("load", function () {
-      if (loading) loading.classList.add("hidden");
     });
   }
 
@@ -345,7 +337,7 @@
     initBackTop();
     initSmoothScroll();
     initLangButtons();
-    initPdfModal();
+    initCopyCode();
 
     /* 首次应用语言 */
     applyLanguage(currentLang);

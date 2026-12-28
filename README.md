@@ -10,7 +10,7 @@ Neptune 1.4.7 的静态官方网站，以 HTML、CSS 和原生 JavaScript 构建
 - 下载：[百度网盘](https://pan.baidu.com/s/15Cm2ebk39K2V8eCf6gk4Tg?pwd=yq1c)，提取码 `yq1c`；链接由发布者提供。部署前仍应在网盘中确认文件确为本版安装包。
 - 官网：[cupgis.cn](https://cupgis.cn/)。
 - 功能文档：[网页版使用指南](https://cupgis.cn/docs/)。
-- 桌面源码：[QGIS_Tools](https://github.com/whh-meteor/QGIS_Tools)。
+<!-- - 桌面源码：[QGIS_Tools](https://github.com/FVCOM-GitHub/FVCOM)。 -->
 
 ## 产品事实
 

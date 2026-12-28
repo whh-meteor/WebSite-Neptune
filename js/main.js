@@ -315,15 +315,31 @@
   function initHeroSlides() {
     const controls = document.querySelector(".hero-controls");
     if (!controls) return;
-    const slides = Array.from(document.querySelectorAll(".hero-bg img"));
-    if (slides.length < 2) return;
+    const bg = document.querySelector(".hero-bg");
+    const built = new Map((window.heroImages || []).map(item => [item.name, item.id]));
+    let slides = [], names = [], generation = 0;
     const [prev, next, toggle] = controls.querySelectorAll("button");
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     let paused = motion.matches;
     let current = 0, target = 0, timer;
     function load(index) {
       const img = slides[index];
-      if (!img.src) img.src = img.dataset.src;
+      if (!img.src) {
+        const file = names[index];
+        const id = built.get(file);
+        const original = file === null ? "assets/hero.jpg" : "assets/hero/" + encodeURIComponent(file);
+        if (id) {
+          const base = "assets/hero-web/" + id;
+          img.srcset = base + "-960.webp 960w, " + base + "-1920.webp 1920w";
+          img.sizes = "100vw";
+          img.onerror = () => {
+            img.onerror = null;
+            img.removeAttribute("srcset");
+            img.src = original;
+          };
+          img.src = base + "-1920.webp";
+        } else img.src = original;
+      }
       return img;
     }
     function labels() {
@@ -335,15 +351,16 @@
     }
     function schedule() {
       clearTimeout(timer);
-      if (paused || document.hidden) return;
+      if (paused || document.hidden || slides.length < 2) return;
       timer = setTimeout(() => move(1), 6000);
     }
     async function move(step) {
       clearTimeout(timer);
+      const version = generation;
       const index = target = (target + step + slides.length) % slides.length;
       try {
         await load(index).decode();
-        if (index !== target) return;
+        if (index !== target || version !== generation) return;
         slides[current].classList.remove("is-current");
         slides[index].classList.add("is-current");
         current = index;
@@ -352,7 +369,7 @@
       } catch {
         // Keep the last loaded image visible if a request fails.
       }
-      if (index === target) schedule();
+      if (version === generation && index === target) schedule();
     }
     prev.onclick = () => move(-1);
     next.onclick = () => move(1);
@@ -360,9 +377,55 @@
     motion.onchange = () => { paused = motion.matches; labels(); schedule(); };
     document.addEventListener("visibilitychange", schedule);
     document.addEventListener("neptune:language", labels);
-    controls.hidden = false;
-    labels();
-    slides[0].decode().then(() => { if (!paused) load(1); schedule(); }, () => move(1));
+    function render(files) {
+      const rank = n => n === "首页.png" ? 0 : n === "hero.jpg" ? 3 : n.startsWith("ScreenShot_") ? 2 : 1;
+      files.sort((a,b) => rank(a)-rank(b) || a.localeCompare(b,"zh-CN",{numeric:true}));
+      if (!files.length) files.push(null);
+      if (JSON.stringify(files) === JSON.stringify(names)) return;
+      const version = ++generation;
+      clearTimeout(timer);
+      current = target = Math.max(0, files.indexOf(names[current]));
+      names = files;
+      slides = files.map(() => {
+        const img = new Image();
+        img.alt = "";
+        return img;
+      });
+      bg.replaceChildren(...slides);
+      controls.hidden = slides.length < 2;
+      labels();
+      slides[current].fetchPriority = "high";
+      slides[current].classList.add("is-current");
+      load(current).decode().then(() => {
+        if (generation !== version) return;
+        if (!paused && slides.length > 1) load((current+1)%slides.length);
+        schedule();
+      }, () => { if (generation === version && slides.length > 1) move(1); });
+    }
+    render([...built.keys()]);
+    // Local static servers can expose a listing. Production uses the bundled list.
+    if (["localhost","127.0.0.1","[::1]"].includes(location.hostname)) {
+      async function refresh() {
+        try {
+          if (document.hidden) return;
+          const url = new URL("assets/hero/", document.baseURI);
+          const res = await fetch(url, {cache:"no-store"});
+          if (!res.ok) return;
+          const doc = new DOMParser().parseFromString(await res.text(), "text/html");
+          if (!doc.querySelector("ul,pre,table") || doc.querySelector(".hero-bg")) return;
+          const files = new Set();
+          for (const a of doc.querySelectorAll("a[href]")) {
+            const link = new URL(a.getAttribute("href"),url);
+            if (link.origin !== url.origin || !link.pathname.startsWith(url.pathname)) continue;
+            const name = decodeURIComponent(link.pathname.slice(url.pathname.length));
+            if (/^[^/\\]+\.(png|jpe?g|webp|avif)$/i.test(name)) files.add(name);
+          }
+          render([...files]);
+        } catch { /* Keep the bundled list when directory browsing is disabled. */ }
+        finally { setTimeout(refresh, 4000); }
+      }
+      refresh();
+    }
   }
 
   function initCopyCode() {

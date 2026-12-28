@@ -1,0 +1,10 @@
+{
+  "private": true,
+  "scripts": {
+    "prepare": "node scripts/install-hero-hook.js",
+    "build": "node scripts/sync-hero.js && node scripts/validate-site.js"
+  },
+  "dependencies": {
+    "sharp": "0.34.5"
+  }
+}

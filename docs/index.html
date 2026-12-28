@@ -15,11 +15,11 @@
   <meta property="og:title" content="功能文档 · Neptune 1.4.7">
   <meta property="og:description" content="Neptune 1.4.7 功能文档：从安装、网格与岸线处理，到模拟文件制作、FVCOM、NetCDF、19 种气象模式与 DeepSeek AI 助手。">
   <meta property="og:url" content="https://cupgis.cn/docs/">
-  <meta property="og:image" content="https://cupgis.cn/assets/hero/hero.jpg">
+  <meta property="og:image" content="https://cupgis.cn/assets/hero.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="功能文档 · Neptune 1.4.7">
   <meta name="twitter:description" content="Neptune 1.4.7 功能文档：从安装、网格与岸线处理，到模拟文件制作、FVCOM、NetCDF、19 种气象模式与 DeepSeek AI 助手。">
-  <meta name="twitter:image" content="https://cupgis.cn/assets/hero/hero.jpg">
+  <meta name="twitter:image" content="https://cupgis.cn/assets/hero.jpg">
   <link rel="icon" href="../assets/favicon.ico">
   <link rel="stylesheet" href="../css/style.css">
   <script type="application/ld+json">
@@ -150,9 +150,9 @@
           <div class="doc-heading"><span class="doc-number">08 /</span><h2 data-i18n="docs.sim.title">模拟与 NetCDF</h2></div>
           <p data-i18n="docs.sim.desc">在“模拟”中读取模型结果并运行 FVCOM。打开 NetCDF 后，先核对变量列表、时间维、垂向层和索引，再选择可视化参数。</p>
           <div class="doc-table-wrap"><table class="doc-table"><caption data-i18n="docs.sim.caption">六类结果可视化</caption><thead><tr><th data-i18n="docs.table.type">类型</th><th data-i18n="docs.table.description">说明</th></tr></thead><tbody><tr><td data-i18n="mod5.f1">网格解析</td><td data-i18n="docs.sim.grid">识别节点坐标、三角形连接关系，展示非结构化网格。</td></tr><tr><td data-i18n="mod5.f2">水深可视化</td><td data-i18n="docs.sim.depth">查看节点数、单元数和水深极值。设置着色的最小与最大水深，比较多个案例时可统一范围。</td></tr><tr><td data-i18n="mod5.f3">水动力流场</td><td data-i18n="docs.sim.flow">选择垂向层和时刻，设置最小、最大流速（m/s）筛选矢量。箭头重叠时调小矢量缩放值。</td></tr><tr><td data-i18n="mod5.f4">污染物浓度</td><td data-i18n="docs.sim.pollution">选择污染物字段、分层和时刻。查看浓度点，或选择反距离加权（IDW）、最近邻或线性插值生成栅格。</td></tr><tr><td data-i18n="mod5.f5">粒子追踪</td><td data-i18n="docs.sim.particle">核对坐标和时间变量。用英文逗号输入粒子索引（如 0, 5, 10）或全选，勾选生成轨迹点、轨迹线或两者。UTM 数据需确认带号和半球后转为 WGS84。</td></tr><tr><td data-i18n="mod5.f6">悬浮沙浓度</td><td data-i18n="docs.sim.ssc">选择 SSC 字段、分层和时刻，设置浓度上下限。插值时按度设置栅格分辨率，使用 IDW 时还可调整幂参数。</td></tr></tbody></table></div>
-          <details class="doc-details"><summary data-i18n="mod5.f4">污染物浓度</summary><div><a href="../assets/hero/污染物.png" target="_blank" rel="noopener"><img loading="lazy" style="display:block;width:100%;border-radius:8px" src="../assets/hero/污染物.png" alt="Pollutant · Neptune"></a></div></details>
-          <details class="doc-details"><summary data-i18n="mod5.f5">粒子追踪</summary><div><a href="../assets/hero/粒子追踪.png" target="_blank" rel="noopener"><img loading="lazy" style="display:block;width:100%;border-radius:8px" src="../assets/hero/粒子追踪.png" alt="Particle tracking · Neptune"></a></div></details>
-          <details class="doc-details"><summary data-i18n="mod5.f6">悬浮沙浓度</summary><div><a href="../assets/hero/悬浮沙.png" target="_blank" rel="noopener"><img loading="lazy" style="display:block;width:100%;border-radius:8px" src="../assets/hero/悬浮沙.png" alt="Suspended sediment · Neptune"></a></div></details>
+          <details class="doc-details"><summary data-i18n="mod5.f4">污染物浓度</summary><div><a href="../assets/docs/污染物.png" target="_blank" rel="noopener"><img loading="lazy" style="display:block;width:100%;border-radius:8px" src="../assets/docs/污染物.png" alt="Pollutant · Neptune"></a></div></details>
+          <details class="doc-details"><summary data-i18n="mod5.f5">粒子追踪</summary><div><a href="../assets/docs/粒子追踪.png" target="_blank" rel="noopener"><img loading="lazy" style="display:block;width:100%;border-radius:8px" src="../assets/docs/粒子追踪.png" alt="Particle tracking · Neptune"></a></div></details>
+          <details class="doc-details"><summary data-i18n="mod5.f6">悬浮沙浓度</summary><div><a href="../assets/docs/悬浮沙.png" target="_blank" rel="noopener"><img loading="lazy" style="display:block;width:100%;border-radius:8px" src="../assets/docs/悬浮沙.png" alt="Suspended sediment · Neptune"></a></div></details>
           <h3 data-i18n="docs.sim.run.title">运行 FVCOM 5.1.0</h3><ol class="doc-list"><li data-i18n="docs.sim.run.s1">选择包含 *_run.nml 的案例目录，程序自动识别案例名。</li><li data-i18n="docs.sim.run.s2">启动后台计算，在控制台查看日志；运行中可停止任务。</li><li data-i18n="docs.sim.run.s3">日志出现 TADA! 表示正常结束，再读取输出 NetCDF 检查结果。</li></ol>
           <p data-i18n="docs.sim.boundary">输入数据、物理参数与数值稳定性仍需自行复核。大型插值在后台执行并设有栅格尺寸保护；完成运行不等于模型已经通过观测验证。</p>
         </section>

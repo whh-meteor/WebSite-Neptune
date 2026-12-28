@@ -47,7 +47,9 @@ AGENTS.md                仓库维护约定
 
 旧 PDF 仅作为历史资料保留在仓库，网站全部文档入口已切换到 `/docs/`，PDF 预览界面与相关脚本、样式已移除。
 
-首页轮播每 6 秒切换，支持左右切换与暂停。在 assets/hero 增删 PNG、JPEG、WebP 或 AVIF 后，运行 `node scripts/sync-hero.js` 更新首页，再运行 `node scripts/validate-site.js` 校验。首页.png 排第一，命名图片优先于 ScreenShot_ 截图，hero.jpg 排最后。发布时一起提交图片与 index.html。文档引用的截图改名时也需更新 docs/index.html。
+将 PNG、JPEG、WebP 或 AVIF 放入 `assets/hero/`，删除文件即可移出轮播。本地 localhost 或 127.0.0.1 预览在服务器提供目录列表时每 4 秒检测增删。首页.png 排第一，hero.jpg 排最后。空目录显示备用背景，单图隐藏控件。文档截图独立存于 assets/docs。
+
+本仓库使用 Git 提交前钩子，根据暂存的原图生成 assets/hero-list.js 和 assets/hero-web 下的 960、1920 像素 WebP，并一起暂存。请勿手动编辑生成文件。新克隆首次使用 Node.js 22 或更高版本运行 `npm ci` 安装依赖与钩子，已有 pre-commit 时需将 `sh scripts/hero-hook.sh` 合并进去。无钩子的发布平台使用 `npm ci && npm run build` 作为构建命令。纯静态托管需一并发布生成文件，直接上传原图不会更新清单。
 
 ## 本地预览
 

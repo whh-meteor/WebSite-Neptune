@@ -9,9 +9,7 @@ const sandbox = {};
 vm.createContext(sandbox);
 vm.runInContext(["js/i18n.js", "js/docs-i18n.js"].map(file => fs.readFileSync(path.join(root, file), "utf8")).join("\n") + "\nglobalThis.dict = I18N; globalThis.models = WEATHER_MODELS;", sandbox);
 const errors = [];
-if (require("./sync-hero")(files.get("index.html")) !== files.get("index.html")) {
-  errors.push("轮播与 assets/hero 不一致，请运行 node scripts/sync-hero.js");
-}
+require("node:child_process").execFileSync(process.execPath, [path.join(__dirname, "sync-hero.js"), "--check"]);
 const keys = new Set();
 let jsonCount = 0;
 let localCount = 0;

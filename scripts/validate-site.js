@@ -9,6 +9,9 @@ const sandbox = {};
 vm.createContext(sandbox);
 vm.runInContext(["js/i18n.js", "js/docs-i18n.js"].map(file => fs.readFileSync(path.join(root, file), "utf8")).join("\n") + "\nglobalThis.dict = I18N; globalThis.models = WEATHER_MODELS;", sandbox);
 const errors = [];
+if (require("./sync-hero")(files.get("index.html")) !== files.get("index.html")) {
+  errors.push("轮播与 assets/hero 不一致，请运行 node scripts/sync-hero.js");
+}
 const keys = new Set();
 let jsonCount = 0;
 let localCount = 0;
@@ -55,12 +58,12 @@ for (const key of new Set([...zhKeys, ...enKeys])) {
 const modelCount = Object.values(sandbox.models).reduce((total, models) => total + models.length, 0);
 if (modelCount !== 19) errors.push(`weather model count: ${modelCount}`);
 const metadata = JSON.parse([...files.get("index.html").matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)][0][1]);
-if (metadata.softwareVersion !== "1.3.8" || metadata.downloadUrl !== shareUrl) errors.push("release metadata does not match 1.3.8");
+if (metadata.softwareVersion !== "1.4.7" || metadata.downloadUrl !== shareUrl) errors.push("release metadata does not match 1.4.7");
 const sitemap = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
 if (!sitemap.includes("https://cupgis.cn/docs/")) errors.push("sitemap missing documentation");
 for (const file of ["index.html", "docs/index.html", "js/i18n.js", "js/docs-i18n.js", "js/main.js", "README.md", "AGENTS.md"]) {
-  if (/1\.3\.[0-7]\b|Nuptune/.test(fs.readFileSync(path.join(root, file), "utf8"))) errors.push(`${file}: obsolete version or product claim`);
+  if (/1\.(?:3\.\d+|4\.[0-6])\b|Nuptune/.test(fs.readFileSync(path.join(root, file), "utf8"))) errors.push(`${file}: obsolete version or product claim`);
 }
 if (errors.length) { console.error(errors.join("\n")); process.exit(1); }
-console.log(`OK: ${pages.length} pages; ${keys.size} i18n keys; ${jsonCount} JSON-LD blocks; ${localCount} local links/assets; ${modelCount} weather models; release 1.3.8.`);
+console.log(`OK: ${pages.length} pages; ${keys.size} i18n keys; ${jsonCount} JSON-LD blocks; ${localCount} local links/assets; ${modelCount} weather models; release 1.4.7.`);
 console.log("External share contents require manual verification; static checks only validate the configured URL and access code.");

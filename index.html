@@ -7,7 +7,7 @@
 
   <!-- ==================== 基础 SEO Meta ==================== -->
   <title>Neptune - 海洋环境数据处理与模拟工具 | Marine Environment Data Processing Tool</title>
-  <meta name="description" content="Neptune 1.3.8 是一款基于 QGIS 的海洋环境数据处理与模拟工具，提供网格生成与加密、岸线编辑、NetCDF 可视化、FVCOM 运行、19 种气象模式下载和 DeepSeek AI 辅助操作。">
+  <meta name="description" content="Neptune 1.4.7 是一款基于 QGIS 的海洋环境数据处理与模拟工具，提供网格生成与加密、岸线编辑、NetCDF 可视化、FVCOM 运行、19 种气象模式下载和 DeepSeek AI 辅助操作。">
   <meta name="keywords" content="Neptune, QGIS, DeepSeek, LangChain, 海洋数据处理, 海洋数值模拟, 网格生成, 近岸加密, 岸线编辑, NetCDF, FVCOM, 气象数据下载, marine data, ocean simulation">
   <meta name="author" content="Neptune Team">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -18,9 +18,9 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Neptune">
   <meta property="og:title" content="Neptune - 海洋环境数据处理与模拟工具">
-  <meta property="og:description" content="Neptune 1.3.8：集成 QGIS、完整网格与岸线工作流、NetCDF/FVCOM、19 种气象模式和 DeepSeek AI 助手。">
+  <meta property="og:description" content="Neptune 1.4.7：集成 QGIS、完整网格与岸线工作流、NetCDF/FVCOM、19 种气象模式和 DeepSeek AI 助手。">
   <meta property="og:url" content="https://cupgis.cn/">
-  <meta property="og:image" content="https://cupgis.cn/assets/hero.jpg">
+  <meta property="og:image" content="https://cupgis.cn/assets/hero/hero.jpg">
   <meta property="og:image:alt" content="Neptune 海洋环境数据处理与模拟工具">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
@@ -28,8 +28,8 @@
   <!-- ==================== Twitter Card ==================== -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Neptune - 海洋环境数据处理与模拟工具">
-  <meta name="twitter:description" content="Neptune 1.3.8：海洋数值模拟前后处理与 DeepSeek AI 辅助操作。">
-  <meta name="twitter:image" content="https://cupgis.cn/assets/hero.jpg">
+  <meta name="twitter:description" content="Neptune 1.4.7：海洋数值模拟前后处理与 DeepSeek AI 辅助操作。">
+  <meta name="twitter:image" content="https://cupgis.cn/assets/hero/hero.jpg">
 
   <!-- ==================== Favicon ==================== -->
   <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
@@ -52,18 +52,19 @@
     "applicationCategory": "ScienceApplication",
     "applicationSubCategory": "Marine Environment Data Processing",
     "operatingSystem": "Windows 10, Windows 11",
-    "softwareVersion": "1.3.8",
+    "softwareVersion": "1.4.7",
     "description": "Neptune 是一款基于 QGIS 的海洋环境数据处理与模拟工具，提供完整网格与岸线工作流、NetCDF 可视化、FVCOM 运行、19 种气象模式下载和 DeepSeek AI 辅助操作。",
     "url": "https://cupgis.cn/",
     "downloadUrl": "https://pan.baidu.com/s/15Cm2ebk39K2V8eCf6gk4Tg?pwd=yq1c",
-    "screenshot": "https://cupgis.cn/assets/hero.jpg",
+    "screenshot": "https://cupgis.cn/assets/hero/hero.jpg",
     "offers": {
       "@type": "Offer",
       "price": "0",
       "priceCurrency": "CNY"
     },
     "featureList": [
-      "在线地图与多源数据加载",
+      "在线地图图库、Copernicus Marine 专题叠加、时间序列与垂向剖面",
+      "海洋洋流可视化",
       "非结构化三角网格生成与近岸加密",
       "网格质量检查与格式转换",
       "岸线生成、编辑、合并与抽稀",
@@ -172,20 +173,35 @@
        Hero 区
        ============================================================ -->
   <section class="hero" id="hero">
-    <div class="hero-bg">
-      <img src="assets/hero.jpg" alt="Neptune 海洋数据可视化主视觉" fetchpriority="high">
+    <div class="hero-bg" aria-hidden="true">
+      <img class="is-current" fetchpriority="high" src="assets/hero/首页.png" alt="">
+      <img data-src="assets/hero/粒子追踪.png" alt="">
+      <img data-src="assets/hero/污染物.png" alt="">
+      <img data-src="assets/hero/悬浮沙.png" alt="">
+      <img data-src="assets/hero/ScreenShot_2026-12-28_160010_677.png" alt="">
+      <img data-src="assets/hero/ScreenShot_2026-12-28_160035_789.png" alt="">
+      <img data-src="assets/hero/ScreenShot_2026-12-28_160143_070.png" alt="">
+      <img data-src="assets/hero/ScreenShot_2026-12-28_160205_123.png" alt="">
+      <img data-src="assets/hero/ScreenShot_2026-12-28_160235_077.png" alt="">
+      <img data-src="assets/hero/ScreenShot_2026-12-28_161947_931.png" alt="">
+      <img data-src="assets/hero/hero.jpg" alt="">
+    </div>
+    <div class="hero-controls" hidden>
+      <button class="slide-prev" aria-label="上一张"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="slide-next" aria-label="下一张"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="slide-toggle" aria-label="暂停轮播"></button>
     </div>
     <div class="container">
       <div class="hero-content">
         <div class="hero-badge">
           <span class="dot"></span>
-          <span data-i18n="hero.badge">测试版本发布 · v1.3.8</span>
+          <span data-i18n="hero.badge">Neptune 桌面版 · v1.4.7</span>
         </div>
         <h1>
           <span data-i18n="hero.title">Neptune</span>
           <span class="grad" data-i18n="hero.titleSub">海洋环境数据处理与模拟工具</span>
         </h1>
-        <p class="hero-desc" data-i18n="hero.desc">一款基于 QGIS 的海洋数值模拟桌面工具，集成完整网格与岸线工作流、NetCDF/FVCOM、19 种气象模式和可确认的 DeepSeek AI 辅助操作。</p>
+        <p class="hero-desc" data-i18n="hero.desc">在 QGIS 地图上叠加海洋图层，查看时间序列与垂向剖面。从岸线和网格准备，到 FVCOM 模拟与 NetCDF 结果分析，都在同一个工作区完成。</p>
         <div class="hero-cta">
           <a href="#download" class="btn btn-primary">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -234,7 +250,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
           </div>
           <h3 data-i18n="features.f1.title">GIS 原生驱动</h3>
-          <p data-i18n="features.f1.desc">嵌入 QGIS 地图引擎并使用 PyQt5 构建，提供专业地图渲染、图层管理和坐标转换。</p>
+          <p data-i18n="features.f1.desc">在 QGIS 地图上叠加海洋图层，拾取位置查看时间序列或垂向剖面，导出 CSV 数据和 PNG 图表。</p>
         </div>
         <div class="feature-card reveal delay-2">
           <div class="f-icon">
@@ -248,7 +264,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
           </div>
           <h3 data-i18n="features.f3.title">NetCDF 全栈可视化</h3>
-          <p data-i18n="features.f3.desc">支持网格、水深、水动力、污染物、粒子追踪、悬浮沙六类结果解析与动画展示。</p>
+          <p data-i18n="features.f3.desc">解析网格、水深、流场、污染物、粒子和悬浮沙，按时刻与分层查看流速和浓度。</p>
         </div>
         <div class="feature-card reveal delay-4">
           <div class="f-icon">
@@ -284,9 +300,9 @@
               <h3 data-i18n="mod1.title">开始</h3>
             </div>
           </div>
-          <p class="module-desc" data-i18n="mod1.desc">数据加载与地图操作主界面，支持多源数据接入与地图测量。</p>
+          <p class="module-desc" data-i18n="mod1.desc">按名称、服务商或地区搜索地图，切换底图时保留业务图层。支持多源数据加载、测量和单点分析。</p>
           <ul class="module-list">
-            <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="mod1.f1">在线地图服务</span></li>
+            <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="mod1.f1">在线地图图库与专题叠加</span></li>
             <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="mod1.f2">GeoJSON 矢量数据</span></li>
             <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="mod1.f3">栅格影像加载</span></li>
             <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="mod1.f4">Shapefile 矢量</span></li>
@@ -350,7 +366,7 @@
               <h3 data-i18n="mod4.title">水深</h3>
             </div>
           </div>
-          <p class="module-desc" data-i18n="mod4.desc">独立水深处理入口已预留，1.3.8 尚未接入处理逻辑。</p>
+          <p class="module-desc" data-i18n="mod4.desc">独立水深处理入口已预留，1.4.7 尚未接入处理逻辑。</p>
           <ul class="module-list">
             <li class="pending"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span><span data-i18n="mod4.f1">水深插值</span></li>
             <li class="pending"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span><span data-i18n="mod4.f2">水深编辑</span></li>
@@ -391,12 +407,12 @@
               <h3 data-i18n="mod6.title">气象</h3>
             </div>
           </div>
-          <p class="module-desc" data-i18n="mod6.desc">全球气象模式数据下载与天气预报展示。</p>
+          <p class="module-desc" data-i18n="mod6.desc">下载气象模式数据，在地图工作区查看天气预报与海洋洋流。</p>
           <ul class="module-list">
             <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="mod6.f1">气象数据下载</span></li>
-            <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="mod6.f2">天气预报</span></li>
+            <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="mod6.f2">天气预报与海洋洋流</span></li>
             <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="mod6.f3">批量下载</span></li>
-            <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="mod6.f4">变量模板</span></li>
+            <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="mod6.f4">变量模板与自定义搜索</span></li>
           </ul>
         </div>
 
@@ -459,7 +475,7 @@
           <div class="ff-num">01</div>
           <div class="ff-body">
             <h4 data-i18n="fvcom.step1.title">前处理 · 网格与地形</h4>
-            <p data-i18n="fvcom.step1.desc">使用网格模块生成并检查三角网格，或在“模拟文件制作”中圈选海域，结合岸线、DEM 与外部 TPXO 数据生成工程。独立水深编辑仍为预留能力。</p>
+            <p data-i18n="fvcom.step1.desc">圈选海域后预览扣除陆地和岛屿的水域。选择均匀网格或近岸渐密，结合 DEM 与外部 TPXO 数据制作工程。</p>
           </div>
         </div>
         <div class="fvcom-flow-line"></div>
@@ -483,7 +499,7 @@
           <div class="ff-num">04</div>
           <div class="ff-body">
             <h4 data-i18n="fvcom.step4.title">后处理 · 结果可视化</h4>
-            <p data-i18n="fvcom.step4.desc">将 FVCOM 输出的 NetCDF 结果文件加载至 Neptune，解析网格、水深、流场、污染物、粒子追踪、悬浮沙六类数据，进行多维可视化与动画展示。</p>
+            <p data-i18n="fvcom.step4.desc">选择时刻和垂向层查看流场，将污染物或悬浮沙浓度插值为栅格，或按粒子编号生成轨迹点和轨迹线。</p>
           </div>
         </div>
       </div>
@@ -652,19 +668,19 @@
         <div class="download-info reveal">
           <span class="eyebrow" data-i18n="download.eyebrow">立即开始</span>
           <h2 data-i18n="download.title">下载 Neptune，开启海洋数据处理之旅</h2>
-          <p data-i18n="download.desc">Windows 一键安装包，集成海洋数据处理与模拟工作流。通过百度网盘获取，提取码已包含在链接中。</p>
+          <p data-i18n="download.desc">打开 Neptune 文件夹，按文件名选择 Windows 安装包。可下载版本以网盘内的文件为准。</p>
           <div class="download-meta">
             <div class="dm-item">
-              <span class="dm-label" data-i18n="download.version">版本</span>
-              <span class="dm-value" data-i18n="download.value.version">v1.3.8</span>
+              <span class="dm-label" data-i18n="download.version">指南版本</span>
+              <span class="dm-value" data-i18n="download.value.version">v1.4.7</span>
             </div>
             <div class="dm-item">
               <span class="dm-label" data-i18n="download.platform">平台</span>
               <span class="dm-value" data-i18n="download.value.platform">Windows 64 位</span>
             </div>
             <div class="dm-item">
-              <span class="dm-label" data-i18n="download.size">安装包</span>
-              <span class="dm-value" data-i18n="download.value.size">约 213 MiB</span>
+              <span class="dm-label" data-i18n="download.size">下载渠道</span>
+              <span class="dm-value" data-i18n="download.value.size">百度网盘</span>
             </div>
             <div class="dm-item">
               <span class="dm-label" data-i18n="download.license">许可</span>

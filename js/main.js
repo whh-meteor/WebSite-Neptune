@@ -100,8 +100,8 @@
       return;
     }
     /* 根据语言更新 meta description / title 以辅助 SEO */
-    const descZh = "Neptune 1.3.8 是一款基于 QGIS 的海洋环境数据处理与模拟工具，提供完整网格与岸线工作流、NetCDF/FVCOM、19 种气象模式和 DeepSeek AI 助手。";
-    const descEn = "Neptune 1.3.8 is a QGIS-based marine data processing and simulation tool with mesh and coastline workflows, NetCDF/FVCOM, 19 weather models, and a DeepSeek AI assistant.";
+    const descZh = "Neptune 1.4.7 是一款基于 QGIS 的海洋环境数据处理与模拟工具，提供完整网格与岸线工作流、NetCDF/FVCOM、19 种气象模式和 DeepSeek AI 助手。";
+    const descEn = "Neptune 1.4.7 is a QGIS-based marine data processing and simulation tool with mesh and coastline workflows, NetCDF/FVCOM, 19 weather models, and a DeepSeek AI assistant.";
     const descEl = document.querySelector('meta[name="description"]');
     if (descEl) {
       descEl.setAttribute("content", lang === "zh-CN" ? descZh : descEn);
@@ -312,6 +312,59 @@
     if (btnEn) btnEn.addEventListener("click", function () { applyLanguage("en"); });
   }
 
+  function initHeroSlides() {
+    const controls = document.querySelector(".hero-controls");
+    if (!controls) return;
+    const slides = Array.from(document.querySelectorAll(".hero-bg img"));
+    if (slides.length < 2) return;
+    const [prev, next, toggle] = controls.querySelectorAll("button");
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    let paused = motion.matches;
+    let current = 0, target = 0, timer;
+    function load(index) {
+      const img = slides[index];
+      if (!img.src) img.src = img.dataset.src;
+      return img;
+    }
+    function labels() {
+      const en = document.documentElement.lang === "en";
+      prev.ariaLabel = en ? "Previous image" : "上一张背景图";
+      next.ariaLabel = en ? "Next image" : "下一张背景图";
+      toggle.ariaLabel = paused ? (en ? "Play slideshow" : "播放轮播") : (en ? "Pause slideshow" : "暂停轮播");
+      toggle.textContent = (paused ? "▶ " : "Ⅱ ") + String(current + 1).padStart(2, "0") + " / " + String(slides.length).padStart(2, "0");
+    }
+    function schedule() {
+      clearTimeout(timer);
+      if (paused || document.hidden) return;
+      timer = setTimeout(() => move(1), 6000);
+    }
+    async function move(step) {
+      clearTimeout(timer);
+      const index = target = (target + step + slides.length) % slides.length;
+      try {
+        await load(index).decode();
+        if (index !== target) return;
+        slides[current].classList.remove("is-current");
+        slides[index].classList.add("is-current");
+        current = index;
+        labels();
+        load((index + 1) % slides.length);
+      } catch {
+        // Keep the last loaded image visible if a request fails.
+      }
+      if (index === target) schedule();
+    }
+    prev.onclick = () => move(-1);
+    next.onclick = () => move(1);
+    toggle.onclick = () => { paused = !paused; labels(); schedule(); };
+    motion.onchange = () => { paused = motion.matches; labels(); schedule(); };
+    document.addEventListener("visibilitychange", schedule);
+    document.addEventListener("neptune:language", labels);
+    controls.hidden = false;
+    labels();
+    slides[0].decode().then(() => { if (!paused) load(1); schedule(); }, () => move(1));
+  }
+
   function initCopyCode() {
     document.querySelectorAll("[data-copy-code]").forEach(function (button) {
       const status = button.parentElement.querySelector(".copy-status");
@@ -338,6 +391,7 @@
     initSmoothScroll();
     initLangButtons();
     initCopyCode();
+    initHeroSlides();
 
     /* 首次应用语言 */
     applyLanguage(currentLang);

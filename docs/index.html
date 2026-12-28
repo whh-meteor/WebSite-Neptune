@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>功能文档 · Neptune 1.3.8</title>
-  <meta name="description" content="Neptune 1.3.8 功能文档：从安装、网格与岸线处理，到模拟文件制作、FVCOM、NetCDF、19 种气象模式与 DeepSeek AI 助手。">
+  <title>功能文档 · Neptune 1.4.7</title>
+  <meta name="description" content="Neptune 1.4.7 功能文档：从安装、网格与岸线处理，到模拟文件制作、FVCOM、NetCDF、19 种气象模式与 DeepSeek AI 助手。">
   <meta name="theme-color" content="#0A1929">
   <link rel="canonical" href="https://cupgis.cn/docs/">
   <link rel="alternate" hreflang="zh-CN" href="https://cupgis.cn/docs/">
@@ -12,18 +12,18 @@
   <link rel="alternate" hreflang="x-default" href="https://cupgis.cn/docs/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Neptune">
-  <meta property="og:title" content="功能文档 · Neptune 1.3.8">
-  <meta property="og:description" content="Neptune 1.3.8 功能文档：从安装、网格与岸线处理，到模拟文件制作、FVCOM、NetCDF、19 种气象模式与 DeepSeek AI 助手。">
+  <meta property="og:title" content="功能文档 · Neptune 1.4.7">
+  <meta property="og:description" content="Neptune 1.4.7 功能文档：从安装、网格与岸线处理，到模拟文件制作、FVCOM、NetCDF、19 种气象模式与 DeepSeek AI 助手。">
   <meta property="og:url" content="https://cupgis.cn/docs/">
-  <meta property="og:image" content="https://cupgis.cn/assets/hero.jpg">
+  <meta property="og:image" content="https://cupgis.cn/assets/hero/hero.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="功能文档 · Neptune 1.3.8">
-  <meta name="twitter:description" content="Neptune 1.3.8 功能文档：从安装、网格与岸线处理，到模拟文件制作、FVCOM、NetCDF、19 种气象模式与 DeepSeek AI 助手。">
-  <meta name="twitter:image" content="https://cupgis.cn/assets/hero.jpg">
+  <meta name="twitter:title" content="功能文档 · Neptune 1.4.7">
+  <meta name="twitter:description" content="Neptune 1.4.7 功能文档：从安装、网格与岸线处理，到模拟文件制作、FVCOM、NetCDF、19 种气象模式与 DeepSeek AI 助手。">
+  <meta name="twitter:image" content="https://cupgis.cn/assets/hero/hero.jpg">
   <link rel="icon" href="../assets/favicon.ico">
   <link rel="stylesheet" href="../css/style.css">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"TechArticle","headline":"Neptune 1.3.8 功能文档","description":"安装、网格、岸线、模拟文件制作、FVCOM、NetCDF、气象与 AI 助手使用指南。","version":"1.3.8","inLanguage":["zh-CN","en"],"url":"https://cupgis.cn/docs/","dateModified":"2026-10-21","isPartOf":{"@type":"WebSite","name":"Neptune","url":"https://cupgis.cn/"},"author":{"@type":"Organization","name":"Neptune Team"}}
+  {"@context":"https://schema.org","@type":"TechArticle","headline":"Neptune 1.4.7 功能文档","description":"安装、网格、岸线、模拟文件制作、FVCOM、NetCDF、气象与 AI 助手使用指南。","version":"1.4.7","inLanguage":["zh-CN","en"],"url":"https://cupgis.cn/docs/","dateModified":"2026-12-28","isPartOf":{"@type":"WebSite","name":"Neptune","url":"https://cupgis.cn/"},"author":{"@type":"Organization","name":"Neptune Team"}}
   </script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://cupgis.cn/"},{"@type":"ListItem","position":2,"name":"功能文档","item":"https://cupgis.cn/docs/"}]}
@@ -49,7 +49,7 @@
 
   <div class="docs-layout">
     <aside class="docs-sidebar" aria-label="文档目录 / Documentation navigation">
-      <div class="docs-sidebar-top"><span class="docs-edition">NEPTUNE <span>1.3.8</span></span><button class="docs-toc-toggle" id="tocToggle" aria-expanded="false" aria-controls="docsToc"><span data-i18n="docs.directory">文档目录</span><span aria-hidden="true">⌄</span></button></div>
+      <div class="docs-sidebar-top"><span class="docs-edition">NEPTUNE <span>1.4.7</span></span><button class="docs-toc-toggle" id="tocToggle" aria-expanded="false" aria-controls="docsToc"><span data-i18n="docs.directory">文档目录</span><span aria-hidden="true">⌄</span></button></div>
       <div class="docs-search-wrap">
         <label for="docsSearch" class="sr-only" data-i18n="docs.search.label">搜索功能文档</label>
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
@@ -68,7 +68,7 @@
         <a href="#coastline"><span>06</span><span data-i18n="docs.coast.title">岸线处理</span></a>
         <a href="#bathymetry"><span>07</span><span data-i18n="docs.depth.title">水深能力</span></a>
         <a href="#simulation"><span>08</span><span data-i18n="docs.sim.title">模拟与 NetCDF</span></a>
-        <a href="#project"><span>09</span><span data-i18n="docs.project.title">模拟文件制作</span><span class="docs-new" data-i18n="docs.new">新增</span></a>
+        <a href="#project"><span>09</span><span data-i18n="docs.project.title">模拟文件制作</span></a>
         <a href="#weather"><span>10</span><span data-i18n="docs.weather.title">气象数据</span></a>
         <a href="#ai"><span>11</span><span data-i18n="docs.ai.title">DeepSeek AI 助手</span></a>
         <a href="#settings"><span>12</span><span data-i18n="docs.settings.title">设置与主题</span></a>
@@ -81,7 +81,7 @@
     <main class="docs-main" id="docsArticle" tabindex="-1">
       <div class="docs-cover">
         <div class="docs-breadcrumb"><a href="../">Neptune</a><span>/</span><span data-i18n="docs.guide">功能指南</span></div>
-        <div class="docs-cover-meta"><span class="docs-version">v1.3.8</span><span data-i18n="docs.cover.type">使用指南</span><span class="docs-cover-date" data-i18n="docs.updated">更新于 2026.10.21</span></div>
+        <div class="docs-cover-meta"><span class="docs-version">v1.4.7</span><span data-i18n="docs.cover.type">使用指南</span><span class="docs-cover-date" data-i18n="docs.updated">更新于 2026.12.28</span></div>
         <h1 data-i18n="docs.title">功能文档</h1>
         <p class="docs-cover-lead" data-i18n="docs.lead">从第一份数据，到海洋模拟。</p>
         <p class="docs-cover-desc" data-i18n="docs.intro">了解 Neptune 的每一项能力，按工作流找到操作方法。面向 Windows 10/11 64 位桌面版。</p>
@@ -93,14 +93,14 @@
           <div class="doc-heading"><span class="doc-number">01 /</span><h2 data-i18n="docs.overview.title">认识 Neptune</h2></div>
           <p data-i18n="docs.overview.desc">Neptune 将 QGIS 地图与图层能力、非结构化三角网格、岸线处理、NetCDF 结果可视化、FVCOM 5.1.0、气象数据和 DeepSeek AI 整合到同一个桌面工作区，服务于海洋数值模拟的前后处理。</p>
           <div class="doc-facts"><div><strong>7 + 1</strong><span data-i18n="docs.facts.modules">业务模块与 AI 区域</span></div><div><strong>19</strong><span data-i18n="docs.facts.weather">气象模式</span></div><div><strong>16</strong><span data-i18n="docs.facts.ai">受控 AI 工具</span></div><div><strong>6</strong><span data-i18n="docs.facts.netcdf">类 NetCDF 可视化</span></div></div>
-          <div class="doc-callout"><span class="doc-callout-label" data-i18n="docs.release.label">本版指南</span><p data-i18n="docs.release.desc">延续原功能说明中的完整工作流，并加入“模拟文件制作”：圈选海域，结合岸线、DEM 与 TPXO 潮汐数据，生成 FVCOM 工程目录。</p><a href="#project" data-i18n="docs.release.link">查看模拟文件制作 →</a></div>
+          <div class="doc-callout"><span class="doc-callout-label" data-i18n="docs.release.label">海洋图层分析</span><p data-i18n="docs.release.desc">在在线地图图库中打开海洋图层，选取位置后查看时间序列。多深度图层还可查看指定时刻的垂向剖面。</p><a href="#data" data-i18n="docs.release.link">查看单点分析步骤 →</a></div>
         </section>
 
         <section class="doc-section" id="installation">
           <div class="doc-heading"><span class="doc-number">02 /</span><h2 data-i18n="docs.install.title">安装与快速开始</h2></div>
           <p data-i18n="docs.install.desc">适用于 Windows 10/11 64 位，建议至少 8 GB 内存；大型网格、NetCDF 与插值任务需要更多内存。在线底图、气象数据和 AI 服务需要网络连接。</p>
-          <ol class="doc-steps"><li><h3 data-i18n="docs.install.s1.title">获取安装包</h3><p data-i18n="docs.install.s1.desc">通过百度网盘下载 Neptune_Setup_1.3.8.exe，运行安装程序并按向导完成安装。</p><a class="doc-inline-link" href="https://pan.baidu.com/s/15Cm2ebk39K2V8eCf6gk4Tg?pwd=yq1c" target="_blank" rel="noopener" data-i18n="download.btnDownload">百度网盘下载</a><div class="share-code"><span data-i18n="download.codeLabel">网盘提取码</span><code>yq1c</code><button class="copy-code" type="button" data-copy-code="yq1c" data-i18n="download.copy">复制提取码</button><span class="copy-status" role="status" aria-live="polite"></span></div></li><li><h3 data-i18n="docs.install.s2.title">加载第一份数据</h3><p data-i18n="docs.install.s2.desc">启动后，在“开始”中加载底图、GeoJSON、矢量、栅格或 Mesh 文件。检查图层坐标系、显示范围和数据字段。</p></li><li><h3 data-i18n="docs.install.s3.title">选择工作流</h3><p data-i18n="docs.install.s3.desc">准备岸线与网格，或在“模拟”中制作工程、运行 FVCOM、读取 NetCDF 结果。需要辅助时，点击底部“AI 助手”打开对话面板。</p></li></ol>
-          <details class="doc-details"><summary data-i18n="docs.install.verify">安装包信息与校验</summary><div><dl class="doc-properties"><div><dt data-i18n="download.version">版本</dt><dd>1.3.8</dd></div><div><dt data-i18n="download.size">安装包</dt><dd>223,340,842 bytes · ~213 MiB</dd></div><div><dt>SHA-256</dt><dd><code class="doc-hash">6D79C70ABEC155F7FFC8787D4CDC7A339148F0D002FAC99A98EA98C03A5296AA</code></dd></div><div><dt data-i18n="download.license">许可</dt><dd data-i18n="download.value.license">待定</dd></div></dl><p data-i18n="docs.install.hashNote">以上大小和校验值对应本地发布安装包，用于核对下载文件是否一致。</p></div></details>
+          <ol class="doc-steps"><li><h3 data-i18n="docs.install.s1.title">获取安装包</h3><p data-i18n="docs.install.s1.desc">打开百度网盘中的 Neptune 文件夹，核对安装包文件名中的版本号，运行所选安装程序并按向导完成安装。</p><a class="doc-inline-link" href="https://pan.baidu.com/s/15Cm2ebk39K2V8eCf6gk4Tg?pwd=yq1c" target="_blank" rel="noopener" data-i18n="download.btnDownload">百度网盘下载</a><div class="share-code"><span data-i18n="download.codeLabel">网盘提取码</span><code>yq1c</code><button class="copy-code" type="button" data-copy-code="yq1c" data-i18n="download.copy">复制提取码</button><span class="copy-status" role="status" aria-live="polite"></span></div></li><li><h3 data-i18n="docs.install.s2.title">加载第一份数据</h3><p data-i18n="docs.install.s2.desc">启动后，在“开始”中加载底图、GeoJSON、矢量、栅格或 Mesh 文件。检查图层坐标系、显示范围和数据字段。</p></li><li><h3 data-i18n="docs.install.s3.title">选择工作流</h3><p data-i18n="docs.install.s3.desc">准备岸线与网格，或在“模拟”中制作工程、运行 FVCOM、读取 NetCDF 结果。需要辅助时，点击底部“AI 助手”打开对话面板。</p></li></ol>
+
         </section>
 
         <section class="doc-section" id="workspace">
@@ -108,17 +108,18 @@
           <p data-i18n="docs.workspace.desc">顶部按业务组织工具，中央保留地图空间。点击下方区域，查看各部分的用途。</p>
           <div class="doc-workspace" aria-label="工作区示意 / Workspace diagram">
             <button type="button" class="workspace-ribbon active" data-workspace="ribbon" aria-pressed="true" aria-controls="workspaceDescription"><span data-i18n="docs.workspace.ribbon">Ribbon 功能区</span><small data-i18n="docs.workspace.tabs">开始 · 网格 · 岸线 · 水深 · 模拟 · 气象 · 设置</small></button>
-            <div class="workspace-center"><button type="button" class="workspace-layers" data-workspace="layers" aria-pressed="false" aria-controls="workspaceDescription" data-i18n="docs.workspace.layers">图层与文件</button><button type="button" class="workspace-map" data-workspace="map" aria-pressed="false" aria-controls="workspaceDescription"><svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="m3 33 9-24 17-4 12 26-21 10L3 33Zm9-24 8 32L29 5M3 33l26-28 12 26L12 9"/></svg><span data-i18n="docs.workspace.map">地图画布</span></button><button type="button" class="workspace-ai" data-workspace="ai" aria-pressed="false" aria-controls="workspaceDescription" data-i18n="docs.workspace.ai">AI 助手</button></div>
+            <div class="workspace-center"><button type="button" class="workspace-layers" data-workspace="layers" aria-pressed="false" aria-controls="workspaceDescription" data-i18n="docs.workspace.layers">图层与文件</button><button type="button" class="workspace-map" data-workspace="map" aria-pressed="false" aria-controls="workspaceDescription"><svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="m3 33 9-24 17-4 12 26-21 10L3 33Zm9-24 8 32L29 5M3 33l26-28 12 26L12 9"/></svg><span data-i18n="docs.workspace.map">地图画布</span></button><button type="button" class="workspace-ai" data-workspace="ai" aria-pressed="false" aria-controls="workspaceDescription" data-i18n="docs.workspace.ai">工具与 AI</button></div>
             <button type="button" class="workspace-status" data-workspace="status" aria-pressed="false" aria-controls="workspaceDescription" data-i18n="docs.workspace.status">坐标 / CRS / 状态栏与控制台</button>
           </div>
-          <p id="workspaceDescription" class="workspace-description" role="status" aria-live="polite" data-i18n="docs.workspace.detail.ribbon">顶部有 7 个标签页。右侧 AI 是独立区域，可通过底部开关显示或隐藏。</p>
+          <p id="workspaceDescription" class="workspace-description" role="status" aria-live="polite" data-i18n="docs.workspace.detail.ribbon">顶部有 7 个标签页。图库、网格和模拟等工具与 AI 助手共用右侧栏，拖动分隔条可调整宽度。</p>
         </section>
 
         <section class="doc-section" id="data">
           <div class="doc-heading"><span class="doc-number">04 /</span><h2 data-i18n="docs.data.title">数据与地图</h2></div>
           <p data-i18n="docs.data.desc">在“开始”标签页接入数据、浏览地图、查询属性与测量；左侧文件浏览器支持把本地数据拖入地图。</p>
-          <div class="doc-table-wrap"><table class="doc-table"><caption class="sr-only" data-i18n="docs.data.formats">支持的数据类型</caption><thead><tr><th data-i18n="docs.table.type">类型</th><th data-i18n="docs.table.description">说明</th></tr></thead><tbody><tr><td data-i18n="docs.data.online">在线地图</td><td data-i18n="docs.data.online.desc">Esri 等在线底图服务。</td></tr><tr><td>GeoJSON / Shapefile</td><td data-i18n="docs.data.vector.desc">GeoJSON，以及 QGIS 支持的 Shapefile、KML、GML 等矢量数据。</td></tr><tr><td data-i18n="docs.data.raster">栅格影像</td><td data-i18n="docs.data.raster.desc">GeoTIFF、IMG、PNG 等 QGIS 支持的栅格。</td></tr><tr><td>Mesh</td><td data-i18n="docs.data.mesh.desc">QGIS / MDAL 支持的网格数据。</td></tr></tbody></table></div>
-          <h3 data-i18n="docs.data.tools.title">地图操作与图层管理</h3><p data-i18n="docs.data.tools.desc">支持漫游、缩放、刷新、全图范围、属性查询，以及距离、面积、三角形和角度测量。可清除测量标注或导出地图快照。图层树支持显示开关、顺序调整、样式设置、移除与数据导出。</p>
+          <div class="doc-table-wrap"><table class="doc-table"><caption class="sr-only" data-i18n="docs.data.formats">支持的数据类型</caption><thead><tr><th data-i18n="docs.table.type">类型</th><th data-i18n="docs.table.description">说明</th></tr></thead><tbody><tr><td data-i18n="docs.data.online">在线地图</td><td data-i18n="docs.data.online.desc">按名称、服务商或地区搜索，筛选分类并预览。切换底图会保留已加载的业务图层。</td></tr><tr><td>GeoJSON / Shapefile</td><td data-i18n="docs.data.vector.desc">GeoJSON，以及 QGIS 支持的 Shapefile、KML、GML 等矢量数据。</td></tr><tr><td data-i18n="docs.data.raster">栅格影像</td><td data-i18n="docs.data.raster.desc">GeoTIFF、IMG、PNG 等 QGIS 支持的栅格。</td></tr><tr><td>Mesh</td><td data-i18n="docs.data.mesh.desc">QGIS / MDAL 支持的网格数据。</td></tr></tbody></table></div>
+          <h3 data-i18n="docs.analysis.title">海洋图层与单点分析</h3><ol class="doc-list"><li data-i18n="docs.analysis.a">从“开始 → 在线地图”叠加 Copernicus Marine 图层。打开详情，选择日期、时次和可用深度，点击应用更新地图。若列表未加载，可点击重试。</li><li data-i18n="docs.analysis.b">选择“时间序列”，指定位置、时间范围和可用深度，查看同一位置随时间的变化。选择“垂向剖面”可比较同一时刻不同深度的数值。只有提供多个深度层的数据才显示剖面入口。</li><li data-i18n="docs.analysis.c">导出 UTF-8 CSV 可保留缺测和请求失败的状态，分析时请与真实零值区分。需要插入报告时，可直接导出 2400 × 1560 像素的 PNG 图表。</li></ol>
+          <h3 data-i18n="docs.data.tools.title">地图操作与图层管理</h3><p data-i18n="docs.data.tools.desc">使用漫游、缩放、刷新和全图范围定位数据。右键图层可放大到该图层，部分图层可复制。调整顺序、显隐与样式后，可查询属性、测量距离、面积、三角形或角度。清空测量标注后导出地图快照，或从图层菜单导出数据。</p>
           <div class="doc-note"><p data-i18n="docs.data.crs">先检查 CRS，再处理数据。地图中的跨坐标系叠加由 QGIS 工程转换负责；网格格式转换需要实际转换坐标，不能只修改 CRS 声明。</p></div>
         </section>
 
@@ -128,7 +129,7 @@
           <h3 data-i18n="docs.mesh.generate.title">生成一份网格</h3><ol class="doc-list"><li data-i18n="docs.mesh.s1">加载并检查闭合的计算域边界或岸线。</li><li data-i18n="docs.mesh.s2">点击“网格生成”，选择输入图层，设置网格尺寸与输出位置。</li><li data-i18n="docs.mesh.s3">执行生成，将结果加载到地图，然后运行质量检查。</li></ol>
           <details class="doc-details" open><summary data-i18n="docs.mesh.center.title">中心加密</summary><div><p data-i18n="docs.mesh.center.desc">添加一个或多个加密中心，配置同心圆层级与目标尺寸。支持地图拾取坐标、预览同心圆、移除加密点与生成网格；配置窗口可与地图交互。</p></div></details>
           <details class="doc-details"><summary data-i18n="docs.mesh.nearshore.title">近岸加密</summary><div><p data-i18n="docs.mesh.nearshore.desc">根据岸线附近的区域与目标尺寸生成加密网格，处理过程提供进度反馈。完成后重新质检，检查细网格与粗网格的过渡。</p></div></details>
-          <details class="doc-details"><summary data-i18n="docs.mesh.quality.title">质量检查</summary><div><p data-i18n="docs.mesh.quality.desc">按角度阈值等指标检查三角形单元并显示异常结果。对狭窄水道、岛屿边界和加密区，结合高亮结果复核连通性。</p></div></details>
+          <details class="doc-details"><summary data-i18n="docs.mesh.quality.title">质量检查</summary><div><p data-i18n="docs.mesh.quality.desc">选择三角网格图层，手动设置角度阈值或选用 15°、25°、30°、45° 预设。运行检查后，结合高亮单元复核狭窄水道、岛屿边界和加密区的网格过渡。</p></div></details>
           <details class="doc-details"><summary data-i18n="docs.mesh.convert.title">Mesh / GeoJSON 格式转换</summary><div><p data-i18n="docs.mesh.convert.desc">支持双向转换。GeoJSON 使用 neptune_mesh_version: 2 的扁平节点字段；旧版 points_properties 可读取，再次导出时升级为 v2。</p></div></details>
         </section>
 
@@ -148,16 +149,20 @@
         <section class="doc-section" id="simulation">
           <div class="doc-heading"><span class="doc-number">08 /</span><h2 data-i18n="docs.sim.title">模拟与 NetCDF</h2></div>
           <p data-i18n="docs.sim.desc">在“模拟”中读取模型结果并运行 FVCOM。打开 NetCDF 后，先核对变量列表、时间维、垂向层和索引，再选择可视化参数。</p>
-          <div class="doc-table-wrap"><table class="doc-table"><caption data-i18n="docs.sim.caption">六类结果可视化</caption><thead><tr><th data-i18n="docs.table.type">类型</th><th data-i18n="docs.table.description">说明</th></tr></thead><tbody><tr><td data-i18n="mod5.f1">网格解析</td><td data-i18n="docs.sim.grid">识别节点坐标、三角形连接关系，展示非结构化网格。</td></tr><tr><td data-i18n="mod5.f2">水深可视化</td><td data-i18n="docs.sim.depth">读取并显示模型水深变量。</td></tr><tr><td data-i18n="mod5.f3">水动力流场</td><td data-i18n="docs.sim.flow">根据流速分量展示流速与流向。</td></tr><tr><td data-i18n="mod5.f4">污染物浓度</td><td data-i18n="docs.sim.pollution">显示浓度点数据或插值栅格。</td></tr><tr><td data-i18n="mod5.f5">粒子追踪</td><td data-i18n="docs.sim.particle">读取拉格朗日粒子位置并生成轨迹。</td></tr><tr><td data-i18n="mod5.f6">悬浮沙浓度</td><td data-i18n="docs.sim.ssc">读取 SSC 变量，支持分级或插值展示。</td></tr></tbody></table></div>
+          <div class="doc-table-wrap"><table class="doc-table"><caption data-i18n="docs.sim.caption">六类结果可视化</caption><thead><tr><th data-i18n="docs.table.type">类型</th><th data-i18n="docs.table.description">说明</th></tr></thead><tbody><tr><td data-i18n="mod5.f1">网格解析</td><td data-i18n="docs.sim.grid">识别节点坐标、三角形连接关系，展示非结构化网格。</td></tr><tr><td data-i18n="mod5.f2">水深可视化</td><td data-i18n="docs.sim.depth">查看节点数、单元数和水深极值。设置着色的最小与最大水深，比较多个案例时可统一范围。</td></tr><tr><td data-i18n="mod5.f3">水动力流场</td><td data-i18n="docs.sim.flow">选择垂向层和时刻，设置最小、最大流速（m/s）筛选矢量。箭头重叠时调小矢量缩放值。</td></tr><tr><td data-i18n="mod5.f4">污染物浓度</td><td data-i18n="docs.sim.pollution">选择污染物字段、分层和时刻。查看浓度点，或选择反距离加权（IDW）、最近邻或线性插值生成栅格。</td></tr><tr><td data-i18n="mod5.f5">粒子追踪</td><td data-i18n="docs.sim.particle">核对坐标和时间变量。用英文逗号输入粒子索引（如 0, 5, 10）或全选，勾选生成轨迹点、轨迹线或两者。UTM 数据需确认带号和半球后转为 WGS84。</td></tr><tr><td data-i18n="mod5.f6">悬浮沙浓度</td><td data-i18n="docs.sim.ssc">选择 SSC 字段、分层和时刻，设置浓度上下限。插值时按度设置栅格分辨率，使用 IDW 时还可调整幂参数。</td></tr></tbody></table></div>
+          <details class="doc-details"><summary data-i18n="mod5.f4">污染物浓度</summary><div><a href="../assets/hero/污染物.png" target="_blank" rel="noopener"><img loading="lazy" style="display:block;width:100%;border-radius:8px" src="../assets/hero/污染物.png" alt="Pollutant · Neptune"></a></div></details>
+          <details class="doc-details"><summary data-i18n="mod5.f5">粒子追踪</summary><div><a href="../assets/hero/粒子追踪.png" target="_blank" rel="noopener"><img loading="lazy" style="display:block;width:100%;border-radius:8px" src="../assets/hero/粒子追踪.png" alt="Particle tracking · Neptune"></a></div></details>
+          <details class="doc-details"><summary data-i18n="mod5.f6">悬浮沙浓度</summary><div><a href="../assets/hero/悬浮沙.png" target="_blank" rel="noopener"><img loading="lazy" style="display:block;width:100%;border-radius:8px" src="../assets/hero/悬浮沙.png" alt="Suspended sediment · Neptune"></a></div></details>
           <h3 data-i18n="docs.sim.run.title">运行 FVCOM 5.1.0</h3><ol class="doc-list"><li data-i18n="docs.sim.run.s1">选择包含 *_run.nml 的案例目录，程序自动识别案例名。</li><li data-i18n="docs.sim.run.s2">启动后台计算，在控制台查看日志；运行中可停止任务。</li><li data-i18n="docs.sim.run.s3">日志出现 TADA! 表示正常结束，再读取输出 NetCDF 检查结果。</li></ol>
           <p data-i18n="docs.sim.boundary">输入数据、物理参数与数值稳定性仍需自行复核。大型插值在后台执行并设有栅格尺寸保护；完成运行不等于模型已经通过观测验证。</p>
         </section>
 
         <section class="doc-section" id="project">
-          <div class="doc-heading"><span class="doc-number">09 /</span><h2 data-i18n="docs.project.title">模拟文件制作</h2><span class="docs-new" data-i18n="docs.new">新增</span></div>
+          <div class="doc-heading"><span class="doc-number">09 /</span><h2 data-i18n="docs.project.title">模拟文件制作</h2></div>
           <p class="doc-section-lead" data-i18n="docs.project.desc">圈选海域，把岸线、地形与潮汐组织成一份可检查、可移动的 FVCOM 工程。</p>
           <p data-i18n="docs.project.entry">入口：模拟 → 模拟文件制作。默认提供陆地岸线与 DEM 路径，也可浏览选择自己的数据。TPXO 潮汐数据需要单独准备，不随安装包提供。</p>
-          <ol class="doc-steps"><li><h3 data-i18n="docs.project.s1.title">准备参考数据</h3><p data-i18n="docs.project.s1.desc">选择陆地面岸线和 DEM，点击“加载参考岸线”。岸线需要表示陆地，不能用普通线图层或海域面替代。</p></li><li><h3 data-i18n="docs.project.s2.title">在地图圈选区域</h3><p data-i18n="docs.project.s2.desc">左键添加多边形节点，右键完成，Backspace 撤销一点，Esc 取消。边缘需切过外海以识别开边界。局地 UTM 范围内，经纬跨度各不超过 6°，纬度须在 -80°～84°。</p></li><li><h3 data-i18n="docs.project.s3.title">设置工程与时间</h3><p data-i18n="docs.project.s3.desc">选择 TPXO 目录、工程父目录和英文工程名，设置 FVCOM 版本、网格尺寸、最小水深、Sigma 层面数、UTC 开始时间及模拟时长。5 个 Sigma 层面对应 4 个计算层。</p></li><li><h3 data-i18n="docs.project.s4.title">制作并检查工程</h3><p data-i18n="docs.project.s4.desc">点击“制作 FVCOM 工程包”，检查日志、水深与边界。FVCOM 5 工程可进入内置运行窗口；FVCOM 4 工程需使用匹配的外部求解器。已有同名目录会被拒绝，不会覆盖。</p></li></ol>
+          <ol class="doc-steps"><li><h3 data-i18n="docs.project.s1.title">准备参考数据</h3><p data-i18n="docs.project.s1.desc">选择陆地面岸线和 DEM，点击“加载参考岸线”。岸线需要表示陆地，不能用普通线图层或海域面替代。</p></li><li><h3 data-i18n="docs.project.s2.title">在地图圈选区域</h3><p data-i18n="docs.project.s2.desc">左键添加多边形节点，右键完成，Backspace 撤销一点，Esc 取消。边缘需切过外海以识别开边界。局地 UTM 范围内，经纬跨度各不超过 6°，纬度须在 -80°～84°。</p></li><li><h3 data-i18n="docs.project.s3.title">设置工程参数与时间</h3><p data-i18n="docs.project.s3.desc">选择 TPXO 目录、工程父目录和英文工程名。设置 FVCOM 版本、最小水深、Sigma 层面数、UTC 开始时间和时长。5 个层面对应 4 个计算层，北京时间减 8 小时得到 UTC。</p></li><li><h3 data-i18n="docs.project.s4.title">制作并检查工程</h3><p data-i18n="docs.project.s4.desc">点击“制作 FVCOM 工程包”，检查日志、水深与边界。FVCOM 5 工程可进入内置运行窗口；FVCOM 4 工程需使用匹配的外部求解器。已有同名目录会被拒绝，不会覆盖。</p></li></ol>
+          <details class="doc-details"><summary data-i18n="docs.domain.title">如何选择网格模式？</summary><div><p data-i18n="docs.domain.desc">圈选后先检查自动扣除陆地与岛屿后的水域。需要全域采用同一目标尺寸时，选择“均匀网格”。需要保留岸边细节时，选择“近岸渐密”，设置外海目标尺寸，在高级参数中调整近岸目标尺寸与过渡终点距岸距离（米）。勾选“在地图预览加密范围”，检查细网格带是否覆盖目标海岸。</p></div></details>
           <details class="doc-details"><summary data-i18n="docs.project.files.title">工程目录包含什么？</summary><div><div class="doc-table-wrap"><table class="doc-table"><caption class="sr-only" data-i18n="docs.project.files.title">工程目录包含什么？</caption><thead><tr><th data-i18n="docs.table.file">文件</th><th data-i18n="docs.table.description">说明</th></tr></thead><tbody><tr><td><code>*_run.nml</code></td><td data-i18n="docs.project.files.nml">运行参数、步长、输入路径与输出设置。</td></tr><tr><td><code>input/*_grd.dat</code><br><code>input/*_dep.dat</code><br><code>input/*_obc.dat</code></td><td data-i18n="docs.project.files.mesh">UTM 节点和三角单元、正向下水深、有序开边界节点。</td></tr><tr><td><code>input/julian_obc.nc</code></td><td data-i18n="docs.project.files.tide">15 分钟间隔的 TPXO 开边界天文潮位。</td></tr><tr><td><code>input/*_cor.dat</code><br><code>*_sigma.dat / *_spg.dat</code></td><td data-i18n="docs.project.files.sigma">节点纬度、均匀 Sigma 层面和海绵层设置（默认无海绵层）。</td></tr><tr><td><code>mesh.mesh / mesh.geojson</code><br><code>region.geojson</code></td><td data-i18n="docs.project.files.review">用于复核的网格、地理坐标和水域范围。</td></tr><tr><td><code>manifest.json / README.md</code><br><code>output/</code></td><td data-i18n="docs.project.files.manifest">参数、数据来源、警告、工程说明与结果目录。</td></tr></tbody></table></div><p data-i18n="docs.project.files.note">工程包是目录，不是 ZIP，也不复制求解器。完整移动工程目录后，可使用匹配求解器运行；时间轴从 0 秒开始，真实 UTC 起点记录在 manifest 与配置注释中。</p></div></details>
           <details class="doc-details"><summary data-i18n="docs.project.tpxo.title">TPXO 数据要求</summary><div><p data-i18n="docs.project.tpxo.desc">读取九个 Ha/Hg 格式文件：M2.nc、S2.nc、N2.nc、K2.nc、K1.nc、O1.nc、P1.nc、Q1.nc、M4.nc。变量为一维 lat/lon、二维 Ha（米）与 Hg（度）。原始 OTPS、hRe/hIm 或 TMD3 格式需先适配，不能直接替换。</p><p data-i18n="docs.project.tpxo.note">TPXO 提供调和常数，程序按指定日期生成天文潮；它不是每日天气预报。数据需自行合法获取。缺文件、单位不符或缺测会报错，不会自动改用零潮位。</p></div></details>
           <details class="doc-details"><summary data-i18n="docs.project.limits.title">使用边界与结果复核</summary><div><ul class="doc-list"><li data-i18n="docs.project.limits.dem">默认全球 DEM 约 0.4167°，只适合粗略试算；细化网格不会提高原始水深精度。近岸工程应使用适合目标尺度与垂直基准的水深。</li><li data-i18n="docs.project.limits.physics">工程使用 9 个分潮，默认均一 15°C、35 PSU 冷启动；未加入风暴增水、径流或真实温盐初始场，需要预热与校准。</li><li data-i18n="docs.project.limits.solver">内置 FVCOM 5 构建没有 PROJ，输出 lon/lat 可能全零；请通过 mesh.geojson 复核位置。FVCOM 4 模板面向标准显式 Cartesian / WET_DRY 4.1，尚未实测求解。</li><li data-i18n="docs.project.limits.quality">复核陆地与岛屿扣除、独立水域、最小水深和开边界。自动估算步长不保证任意工况稳定，需结合日志和观测验证。</li></ul></div></details>
@@ -167,7 +172,7 @@
           <div class="doc-heading"><span class="doc-number">10 /</span><h2 data-i18n="docs.weather.title">气象数据</h2></div>
           <p data-i18n="docs.weather.desc">通过 Herbie 下载 19 种已配置模式的数据。选择模式、产品、日期、UTC 时次、预报时效、变量模板或自定义搜索串，再指定输出目录。队列后台执行，支持查看进度、成功与失败数量，以及取消任务。</p>
           <details class="doc-details"><summary data-i18n="docs.weather.models">查看全部 19 种模式</summary><div><p class="doc-model-list">HRRR · HRRR-AK · RAP · NAM · NBM · RRFS · HAFS · RTMA · URMA · GFS · GEFS · AIGFS · AIGEFS · HGEFS · CFS · IFS · AIFS · NAVGEM · HRDPS</p><a class="doc-inline-link" href="../#weather" data-i18n="docs.weather.compare">查看模式分辨率与预报时效 →</a></div></details>
-          <h3 data-i18n="docs.weather.forecast.title">天气预报</h3><p data-i18n="docs.weather.forecast.desc">天气预报以嵌入网页显示在地图区域，再次点击可显示或隐藏，显示时刷新。该功能依赖 PyQtWebEngine 和随软件分发的天气预报资源。</p>
+          <h3 data-i18n="docs.weather.forecast.title">天气预报与海洋洋流</h3><p data-i18n="docs.weather.forecast.desc">在“气象”中点击“天气预报”查看预报，或点击“海洋洋流”查看流场。关闭内嵌视图后回到地图画布。气象数据下载工具在右侧栏打开。</p>
           <div class="doc-note"><p data-i18n="docs.weather.note">模式列表表示软件已配置入口，上游可用性取决于数据源和网络。Herbie 气象数据与 TPXO 开边界潮位是不同数据，本版模拟文件制作不自动耦合气象风场。</p></div>
         </section>
 
@@ -198,7 +203,7 @@
           <div class="doc-support"><div><h3 data-i18n="docs.support.title">继续探索，或与我们联系。</h3><p data-i18n="docs.support.desc">查阅开发资料，或反馈使用中遇到的问题。</p></div><div><a href="https://github.com/whh-meteor/QGIS_Tools/tree/main/docs/Coding" target="_blank" rel="noopener"><span data-i18n="footer.link.dev">开发指南</span> ↗</a><a href="mailto:martleth@163.com">martleth@163.com ↗</a></div></div>
         </section>
       </article>
-      <footer class="docs-footer"><span>© 2026 Neptune</span><a href="../#download"><span data-i18n="docs.footer.download">获取 Neptune 1.3.8</span> ↗</a><a href="#overview" data-i18n="docs.footer.top">返回文档开头 ↑</a></footer>
+      <footer class="docs-footer"><span>© 2026 Neptune</span><a href="../#download"><span data-i18n="docs.footer.download">查看可用安装包</span> ↗</a><a href="#overview" data-i18n="docs.footer.top">返回文档开头 ↑</a></footer>
     </main>
   </div>
   <button class="back-top" id="backTop" aria-label="返回顶部 / Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg></button>

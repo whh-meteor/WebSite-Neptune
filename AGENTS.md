@@ -4,7 +4,7 @@
 
 - Product name: **Neptune**.
 - Desktop release version comes from `D:/LTGK-PROJECT/MyGithub/QGIS_Tools/neptune.iss`.
-- Current release: `1.3.8`.
+- Website target (verify installer separately): `1.4.7`.
 - Desktop capabilities must be verified from code bindings before website copy is changed.
 - Keep default HTML, Chinese/English i18n, JSON-LD, web documentation, sitemap and README synchronized.
 
@@ -18,9 +18,9 @@
 - `js/docs-i18n.js`: bilingual documentation copy; loaded after `js/i18n.js`.
 - `js/docs.js`: documentation directory and active-section navigation.
 
-## Content constraints for 1.3.8
+## Content constraints for 1.4.7
 
-- 7 Ribbon modules plus one independent right-side AI area.
+- 7 Ribbon modules plus one AI area sharing the right sidebar with tools.
 - 19 configured weather models, not “20+”.
 - Mesh generation and center refinement are implemented.
 - Coastline drawing, editing, selection, merge and resampling are implemented.

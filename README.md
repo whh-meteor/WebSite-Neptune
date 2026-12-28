@@ -1,13 +1,12 @@
 # Neptune 官方网站
 
-Neptune 1.3.8 的静态官方网站，以 HTML、CSS 和原生 JavaScript 构建，无前端依赖和构建步骤。
+Neptune 1.4.7 的静态官方网站，以 HTML、CSS 和原生 JavaScript 构建，无前端依赖和构建步骤。
 
 ## 发布信息
 
 - 平台：Windows 10/11 64 位。
 - 版本来源：`D:/LTGK-PROJECT/MyGithub/QGIS_Tools/neptune.iss` 的 `AppVersion`。
-- 安装包：`Neptune_Setup_1.3.8.exe`，223,340,842 字节（约 213 MiB）。
-- 本地发布安装包 SHA-256：`6D79C70ABEC155F7FFC8787D4CDC7A339148F0D002FAC99A98EA98C03A5296AA`。
+- 网站按产品方指定的 1.4.7 编写。本地打包配置仍落后于网站版本，发布前需核对网盘安装包。
 - 下载：[百度网盘](https://pan.baidu.com/s/15Cm2ebk39K2V8eCf6gk4Tg?pwd=yq1c)，提取码 `yq1c`；链接由发布者提供。部署前仍应在网盘中确认文件确为本版安装包。
 - 官网：[cupgis.cn](https://cupgis.cn/)。
 - 功能文档：[网页版使用指南](https://cupgis.cn/docs/)。
@@ -19,7 +18,11 @@ Neptune 1.3.8 的静态官方网站，以 HTML、CSS 和原生 JavaScript 构建
 
 已绑定的能力包括网格生成、中心与近岸加密、质检、Mesh / GeoJSON 转换；岸线绘制、顶点编辑、选择、合并、等间距抽稀；六类 NetCDF 可视化、FVCOM 5.1.0 运行；19 种气象模式与嵌入式天气预报；6 套桌面主题。
 
-新增模拟文件制作，入口已绑定到 `OneClickDialog`：圈选海域，结合陆地岸线、DEM 与外部 TPXO 数据生成 FVCOM 工程。内置求解器可运行 FVCOM 5 工程，FVCOM 4 需要匹配的外部求解器。TPXO 不随安装包分发。默认粗分辨率 DEM、模板适用范围和结果坐标限制均在文档中说明。
+在线地图图库支持底图切换、Copernicus Marine 图层叠加、时间序列、垂向剖面、CSV 数据与 PNG 图表导出。气象模块可查看海洋洋流。工具与 AI 共用右侧栏。
+
+模拟文件制作支持均匀网格、近岸渐密及加密范围预览。文档的模拟章节提供污染物、粒子追踪和悬浮沙截图，可展开并点击查看原图。
+
+模拟文件制作，入口已绑定到 `OneClickDialog`：圈选海域，结合陆地岸线、DEM 与外部 TPXO 数据生成 FVCOM 工程。内置求解器可运行 FVCOM 5 工程，FVCOM 4 需要匹配的外部求解器。TPXO 不随安装包分发。默认粗分辨率 DEM、模板适用范围和结果坐标限制均在文档中说明。
 
 独立水深插值 / 编辑及桌面语言切换仍为预留入口；工程制作中的 DEM 水深处理和 NetCDF 水深显示不等于独立水深编辑。网页中英文切换已实现。许可证待定。
 
@@ -43,6 +46,8 @@ AGENTS.md                仓库维护约定
 ```
 
 旧 PDF 仅作为历史资料保留在仓库，网站全部文档入口已切换到 `/docs/`，PDF 预览界面与相关脚本、样式已移除。
+
+首页轮播每 6 秒切换，支持左右切换与暂停。在 assets/hero 增删 PNG、JPEG、WebP 或 AVIF 后，运行 `node scripts/sync-hero.js` 更新首页，再运行 `node scripts/validate-site.js` 校验。首页.png 排第一，命名图片优先于 ScreenShot_ 截图，hero.jpg 排最后。发布时一起提交图片与 index.html。文档引用的截图改名时也需更新 docs/index.html。
 
 ## 本地预览
 
